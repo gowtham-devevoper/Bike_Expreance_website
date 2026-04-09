@@ -1,0 +1,33 @@
+ * {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+   font-family: Arial;
+ }
+
+ body {
+   background: #000;
+   color: #fff;
+ }
+
+/* Hero Section */
+.about-hero {
+  height: 350px;
+  background: linear-gradient(rgba(0, 0, 0, 0.704), rgba(0, 0, 0, 0.709)),
+    url("../image/ducati-v4.avif");
+  background-size: cover;
+  background-position: center;
+}
+
+
+/* Cards */
+
+.card {
+  border: none;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}

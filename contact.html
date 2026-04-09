@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact - MotoVault</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/contact.css">
+
+</head>
+
+<body>
+
+  <!-- Bootstrap Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  
+    <div class="container">
+  
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold" href="/index.html">
+        Bike <span class="text-warning">Xpress</span>
+      </a>
+  
+      <!-- Toggle -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <div class="collapse navbar-collapse" id="navbarMenu">
+  
+        <ul class="navbar-nav ms-auto">
+  
+          <li class="nav-item">
+            <a class="nav-link" href="/index.html">Home</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link " href="/bike.html">All Bikes</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link active" href="/contact.html">Contact</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link " href="/about.html">About</a>
+          </li>
+  
+        </ul>
+  
+      </div>
+  
+    </div>
+  
+  </nav>
+
+<!-- Contact Section -->
+
+<div class="container  contact-title ">
+
+  <h2 class="text-center mb-4">Contact Us</h2>
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6 contact-box">
+
+      <form onsubmit="showMessage(event)">
+
+        <div class="mb-3">
+          <label>Name</label>
+          <input type="text" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Email</label>
+          <input type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Phone No</label>
+          <input type="tel" class="form-control" maxlength="10" pattern="[0-9]{10}" placeholder="+91 00000 00000"
+            required>
+        </div>
+
+        <div class="mb-3">
+          <label>Message</label>
+          <textarea class="form-control" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100">
+          Send Message
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center p-3">
+
+    <p>© 2026 MotoVault | All Rights Reserved</p>
+
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+<script>
+
+  function showMessage(event) {
+
+    event.preventDefault(); // stop page reload
+
+    alert("✅ Message Sent Successfully!");
+
+  }
+
+</script>
+
+</html>

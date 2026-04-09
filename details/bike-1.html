@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MotoVault</title>
+  <link rel="stylesheet" href="../css/details.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+
+  <!-- NAVBAR -->
+  <!-- Bootstrap Navbar -->
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+
+    <div class="container">
+
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold" href="#">
+        MOTO<span class="text-warning">VAULT</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+
+        <span class="navbar-toggler-icon"></span>
+
+      </button>
+
+      <!-- Navbar Menu -->
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+
+        <ul class="navbar-nav ms-auto">
+
+          <li class="nav-item">
+            <a class="nav-link active" href="/index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/bike.html">All Bikes</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/contact.html">Contact</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/about.html">About</a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- PRODUCT SECTION -->
+
+  <div class="container py-5 mt-4">
+
+    <div class="row g-5">
+
+      <!-- LEFT SIDE -->
+
+      <div class="col-md-6">
+
+        <img id="mainImage" class="main-img mb-3" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc">
+
+        <div class="row g-2">
+
+          <div class="col-4">
+            <img class="thumb-img" src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc"
+              onclick="changeImage(this)">
+          </div>
+
+          <div class="col-4">
+            <img class="thumb-img" src="https://images.unsplash.com/photo-1609630875171-b1321377ee65"
+              onclick="changeImage(this)">
+          </div>
+
+          <div class="col-4">
+            <img class="thumb-img" src="https://images.unsplash.com/photo-1580310614729-ccd69652491d"
+              onclick="changeImage(this)">
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+
+      <div class="col-md-6">
+
+        <h1>S1000RR</h1>
+
+        <h3 class="price">₹20,50,000</h3>
+
+        <p class="desc">
+          The BMW S1000RR is a race-oriented sport bike initially made by BMW
+          Motorrad to compete in the 2009 Superbike World Championship.
+        </p>
+
+
+        <!-- SPECS -->
+
+        <div class="row g-3 mb-4">
+
+          <div class="col-6 col-md-3">
+            <div class="spec-card">
+              <p>Engine</p>
+              <h5>999 CC</h5>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="spec-card">
+              <p>Top Speed</p>
+              <h5>303 KM/H</h5>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="spec-card">
+              <p>Weight</p>
+              <h5>197 kg</h5>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="spec-card">
+              <p>Fuel</p>
+              <h5>16.5 L</h5>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- POWER -->
+
+        <div class="power mb-4">
+
+          <div class="d-flex justify-content-between">
+            <p>Power Output</p>
+            <span>207 PS</span>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <p>Peak Torque</p>
+            <span>113 Nm</span>
+          </div>
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <div class="d-flex gap-3">
+
+          <button class="book">Book Now</button>
+          <button class="cart">Add to Cart</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- RELATED -->
+
+  <div class="container pb-5">
+
+    <h2 class="mb-4">You Might Also Like</h2>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="bike-card">
+          <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc">
+          <h5 class="mt-2">Ninja H2</h5>
+          <p>₹35,00,000</p>
+          <a href="bike-4.html">
+            <button class="btn btn-warning w-100">View Details</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="bike-card">
+          <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65">
+          <h5 class="mt-2">Panigale V4</h5>
+          <p>₹27,50,000</p>
+          <a href="bike-4.html">
+            <button class="btn btn-warning w-100">View Details</button>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="bike-card">
+          <img src="https://images.unsplash.com/photo-1580310614729-ccd69652491d">
+          <h5 class="mt-2">Hayabusa</h5>
+          <p>₹16,90,000</p>
+          <a href="bike-1.html">
+            <button class="btn btn-warning w-100">View Details</button>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <footer class="footer pt-5 pb-3">
+
+    <div class="container">
+
+      <div class="row">
+
+        <div class="col-md-3">
+
+          <h4 class="text-success">MOTOVAULT</h4>
+
+          <p class="text-secondary">
+            The world's most exclusive motorcycle showroom.
+            Experience the pinnacle of engineering and design.
+          </p>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+          <h6 class="footer-title">Quick Links</h6>
+
+          <ul class="list-unstyled">
+
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/bike.html">All Bikes</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/about.html">About Us</a></li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+          <h6 class="footer-title">Categories</h6>
+
+          <ul class="list-unstyled">
+
+            <li>Luxury Superbikes</li>
+            <li>European Classics</li>
+            <li>Japanese Performance</li>
+            <li>Indian Icons</li>
+            <li>Adventure Tourers</li>
+
+          </ul>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+          <h6 class="footer-title">Contact Us</h6>
+
+          <p class="text-secondary">
+            <i class="bi bi-geo-alt"></i> Mumbai, India
+          </p>
+
+          <p class="text-secondary">
+            <i class="bi bi-telephone"></i> 1800-MOTO-VAULT
+          </p>
+
+          <p class="text-secondary">
+            <i class="bi bi-envelope"></i> concierge@motovault.com
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <hr class="text-secondary">
+
+
+      <div class="text-center text-secondary">
+
+        © 2026 MotoVault Premium Showroom. All rights reserved.
+
+      </div>
+
+    </div>
+
+  </footer>
+</body>
+
+
+<!-- JS THUMBNAIL CHANGE -->
+
+<script>
+
+  function changeImage(element) {
+
+    document.getElementById("mainImage").src = element.src;
+
+  }
+
+</script>
+
+
+
+</html>
