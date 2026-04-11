@@ -26,7 +26,7 @@ localStorage.setItem("users", JSON.stringify(users));
 
 alert("Registration Successful ✅");
 
-window.location.href = "/auth/login.html";
+window.location.href = "./auth/login.html";
 
 
   });
@@ -55,7 +55,7 @@ if (validUser) {
 
   alert("Login Successful ✅");
 
-  window.location.href = "/index.html";
+  window.location.href = "./index.html";
 } else {
   alert("Invalid Email or Password ❌");
 }
@@ -69,5 +69,5 @@ function logout() {
   localStorage.removeItem("isLoggedIn");
   localStorage.removeItem("currentUser");
 
-  window.location.href = "/auth/login.html";
+  window.location.href = "./auth/login.html";
 }

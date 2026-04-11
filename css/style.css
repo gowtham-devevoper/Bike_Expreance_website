@@ -16,7 +16,115 @@ a {
   cursor: pointer;
 }
 
-/* HERO */
+/*=== Smooth transition ===*/
+
+body {
+  transition: background 0.3s, color 0.3s;
+}
+/* fixed top replace */
+body {
+  padding-top: 20px;
+}
+
+/* =============== index page ============ */
+
+/*=== Navbar ===*/
+
+.navbar {
+  padding: 12px 0;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.6);
+  /* required for blur */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* DEFAULT NAVBAR (TOP) */
+
+.custom-navbar {
+  padding: 12px 0;
+  background: linear-gradient(45deg, #000000, #171911);
+  transition: all 0.4s ease;
+}
+
+/* AFTER SCROLL */
+.custom-navbar.scrolled {
+  background: #0a090975;
+  /* change color on scroll */
+  padding: 8px 0;
+
+}
+
+/* Logo */
+.navbar-brand {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+/* === Nav links === */
+
+.nav-link {
+  font-size: 15px;
+  margin-left: 10px;
+  transition: 0.3s;
+  
+}
+
+
+/* drop icon hide  */
+.dropdown-toggle::after {
+  display: none;
+}
+
+/* Normal nav link */
+.navbar-nav .nav-link {
+  font-size: 15px;
+  margin-left: 10px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* Hover effect */
+.navbar-nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff !important;
+}
+
+/* Active (clicked) effect */
+
+.navbar-nav .nav-link.active {
+  background: linear-gradient(45deg, #ffc107, #ff9800);
+  color: #000 !important;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4);
+}
+
+
+/*=== Mobile Responsive === */
+
+@media (max-width: 991px) {
+
+  .navbar-nav {
+    background: #00000024;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .nav-link:hover {
+    color: #ffe607 !important;
+  }
+
+
+  .nav-link {
+    margin: 5px 0;
+  }
+
+}
+
+
+
+
+/*=== HERO ===*/
 
 .hero {
   height: 100vh;
@@ -56,6 +164,13 @@ a {
   margin-left: auto;
   margin-right: auto;
 }
+
+
+
+
+
+
+
 
 /* CARD */
 
@@ -97,26 +212,7 @@ a {
   margin-bottom: 15px;
 }
 
-/* FOOTER */
 
-.footer {
-  background: #05070b;
-  border-top: 1px solid #1b1b1b;
-}
-
-.footer a {
-  color: #aaa;
-  text-decoration: none;
-}
-
-.footer a:hover {
-  color: #00d084;
-}
-
-.footer-title {
-  font-weight: 600;
-  margin-bottom: 15px;
-}
 
 /* RESPONSIVE */
 
@@ -128,54 +224,14 @@ a {
 
 }
 
-/* ==========Light Mode ==============*/
 
-body.light-mode {
-  background: #f8f9fa;
-  color: #000;
-}
 
-body.light-mode .navbar {
-  background: #fff !important;
-}
 
-body.light-mode .nav-link {
-  color: #000 !important;
-}
+/*=== Dropdown ==== */
 
-/*================== Dropdown================= */
 .dropdown-menu {
   border-radius: 10px;
   font-size: 14px;
-}
-
-/*================= Smooth transition =========*/
-body {
-  transition: background 0.3s, color 0.3s;
-}
-
-/* =================Navbar Styling============= */
-.navbar {
-  padding: 12px 0;
-  transition: 0.3s;
-}
-
-/* Logo */
-.navbar-brand {
-  font-size: 22px;
-  letter-spacing: 1px;
-}
-
-/* ============ Nav links =========== */
-
-.nav-link {
-  font-size: 15px;
-  margin-left: 10px;
-  transition: 0.3s;
-}
-
-.nav-link:hover {
-  color: #ffc107 !important;
 }
 
 /* Username highlight */
@@ -188,21 +244,7 @@ body {
   color: red !important;
 }
 
-/* Mobile Responsive */
-@media (max-width: 991px) {
 
-  .navbar-nav {
-    background: #000;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 10px;
-  }
-
-  .nav-link {
-    margin: 5px 0;
-  }
-
-}
 
 /* Smooth shadow on scroll (optional) */
 
@@ -341,6 +383,48 @@ body {
    margin-top: 50px;
  }
 
- .bike_navbar{
-  display: flex;
+ 
+
+
+
+ /*====== FOOTER ======*/
+
+ .footer {
+   background: #05070b;
+   border-top: 1px solid #1b1b1b;
+ }
+
+ .footer a {
+   color: #aaa;
+   text-decoration: none;
+ }
+
+ .footer a:hover {
+   color: #00d084;
+ }
+
+ .footer-title {
+   font-weight: 600;
+   margin-bottom: 15px;
+ }
+
+
+
+
+
+
+
+ /*====== Light Mode ======*/
+
+ body.light-mode {
+   background: #f8f9fa;
+   color: #000;
+ }
+
+ body.light-mode .navbar {
+   background: #fff !important;
+ }
+
+ body.light-mode .nav-link {
+   color: #000 !important;
  }
