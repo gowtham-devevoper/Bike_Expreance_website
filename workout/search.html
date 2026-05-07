@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+#searchInput {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.card {
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+</style>
+<body>
+  <section class="py-5 bg-dark text-white">
+    <div class="container">
+  
+      <!-- SEARCH BOX -->
+      <div class="text-center mb-4">
+        <input type="text" id="searchInput" class="form-control w-50 mx-auto"
+          placeholder="Search by brand, model, price...">
+      </div>
+
+      <!-- BIKE LIST -->
+      <div class="row g-4" id="bikeList">
+  
+        <!-- BIKE 1 -->
+        <div class="col-md-4 bike-card" data-brand="yamaha" data-model="r15" data-price="200000">
+  
+          <div class="card bg-black text-white">
+            <img src="./image/bike1.png" class="card-img-top">
+            <div class="card-body text-center">
+              <h5>Yamaha R15</h5>
+              <p>₹2,00,000</p>
+            </div>
+          </div>
+        </div>
+  
+        <!-- BIKE 2 -->
+        <div class="col-md-4 bike-card" data-brand="ktm" data-model="rc 390" data-price="300000">
+  
+          <div class="card bg-black text-white">
+            <img src="./image/bike2.png" class="card-img-top">
+            <div class="card-body text-center">
+              <h5>KTM RC 390</h5>
+              <p>₹3,00,000</p>
+            </div>
+          </div>
+        </div>
+  
+        <!-- BIKE 3 -->
+        <div class="col-md-4 bike-card" data-brand="royal enfield" data-model="classic 350" data-price="180000">
+  
+          <div class="card bg-black text-white">
+            <img src="./image/bike3.png" class="card-img-top">
+            <div class="card-body text-center">
+              <h5>Classic 350</h5>
+              <p>₹1,80,000</p>
+            </div>
+          </div>
+        </div>
+  
+      </div>
+  
+    </div>
+  </section>
+  
+</body>
+</html>

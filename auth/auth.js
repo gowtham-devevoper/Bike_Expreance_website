@@ -55,7 +55,7 @@ if (validUser) {
 
   alert("Login Successful ✅");
 
-  window.location.href = "./index.html";
+  window.location.href = "../index.html";
 } else {
   alert("Invalid Email or Password ❌");
 }
@@ -69,5 +69,5 @@ function logout() {
   localStorage.removeItem("isLoggedIn");
   localStorage.removeItem("currentUser");
 
-  window.location.href = "./auth/login.html";
+  window.location.href = "/ Bike_Expreance_website / auth / login.html";
 }

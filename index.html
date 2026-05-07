@@ -10,49 +10,47 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <!-- Custom CSS -->
   <link rel="stylesheet" href="./css/style.css">
-   <!-- Font Awesome  -->
+  <!-- Font Awesome  -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 </head>
 
+</style>
+
 <body>
-  <!-- Bootstrap ====== Navbar ====== -->
+  <!--====== NAVBAR ====== -->
 
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
 
     <div class="container">
-   
+
       <!-- Logo -->
-       
+
       <a class="navbar-brand fw-bold" href="./index.html">
-        <i class="fa-solid fa-motorcycle"></i>
-        <span class="text-success">
-        Bike</span> <span class="text-warning">Xpress</span>
+       
+        <span class="text-white">
+          Bike</span> <span class="text-warning">Xpress</span>
       </a>
-  
+
       <!-- Toggle -->
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
-      
-  <!-- hamburger icon div -->
+
+      <!-- hamburger icon div -->
       <div class="collapse navbar-collapse" id="navbarMenu">
-  
+
         <!-- MENU (After Login) -->
 
         <ul class="navbar-nav ms-auto " id="menuAfterLogin" style="display:none;">
           <li class="nav-item">
             <a class="nav-link active" href="./index.html">Home</a>
           </li>
-  
+
           <li class="nav-item">
             <a class="nav-link" href="./bike.html">All Bikes</a>
           </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="./showrooms.html">Showrooms</a>
-          </li>
-          
           <li class="nav-item">
             <a class="nav-link" href="./brands.html">Brands</a>
           </li>
@@ -60,97 +58,94 @@
           <li class="nav-item">
             <a class="nav-link" href="./calculator.html">EMI Calculator</a>
           </li>
-  
+
           <li class="nav-item">
             <a class="nav-link" href="./contact.html">Contact</a>
           </li>
-  
+
           <li class="nav-item">
             <a class="nav-link" href="./about.html">About</a>
           </li>
-  
+
+          <li class="nav-item ms-3">
+            <a href="./cart.html" class="nav-link position-relative">
+              🛒
+              <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                0
+              </span>
+            </a>
+          </li>
+
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" >
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+              data-bs-toggle="dropdown">
               <span class="me-2">👤</span>
               <span id="username"></span>
             </a>
-          
+
             <ul class="dropdown-menu dropdown-menu-end">
               <li><a class="dropdown-item text-primary" href="./profile.html">Profile</a></li>
-              <li><hr class="dropdown-divider"></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
               <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
             </ul>
           </li>
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <button class="btn btn-sm btn-outline-light ms-2" onclick="toggleTheme()">🌙</button>
-          </li>
+          </li> -->
 
         </ul>
-  
+
         <!-- MENU (Before Login) -->
 
         <ul class="navbar-nav ms-auto" id="menuBeforeLogin">
           <li class="nav-item">
             <a class="nav-link" href="./auth/login.html">Login</a>
           </li>
-  
+
           <li class="nav-item">
             <a class="nav-link" href="./auth/register.html">Register</a>
           </li>
         </ul>
-  
+
       </div>
 
     </div>
 
   </nav>
 
-<!--================= HERO CONTENT ================ -->
+  <!--===== HERO CONTENT ====== -->
 
   <section class="hero">
-
-    <div class="hero-content text-white text-center">
+    <div class="hero-content text-white ">
 
       <p class="tag">PREMIUM MOTORCYCLE SHOWROOM</p>
-
       <h1>
         STRAIGHT ROADS <br>
-        <span class="text-warning">DO NOT MAKE</span> <br>
+        <span>DO NOT MAKE</span><br>
         A SKILLFUL RIDER
       </h1>
-
       <p class="desc">
-
         Experience the ultimate thrill with our curated collection of the world's finest superbikes.
         From track monsters to urban legends.
-
       </p>
-
       <div class="buttons">
-
-        <button class="btn btn-warning me-3">
-        <a href="./bike.html">Explore Collection →</a>
-        </button>
-
-        <button class="btn btn-outline-light">
-          <a href="#your-ride">Find Your Ride</a>
-        </button>
-
+        <a href="./bike.html" class="btn btn-warning me-3">Explore Collection →</a>
+        <a href="#your-ride" class="btn btn-outline-light">Find Your Ride</a>
       </div>
-
     </div>
 
   </section>
 
-  
-  <!-- FEATURED BIKES -->
+  <!-- BIKES COLLECTION-->
 
-  <section class="py-5 bg-dark" id="your-ride">
+  <section class="py-5 bike-section-index " id="your-ride">
     <div class="container">
 
       <div class="text-center mb-5">
-        <h2 class="fw-bold">FEATURED MACHINES</h2>
+        <h2 class="fw-bold">BEST BIKES</h2>
         <p class="text-secondary">
           Our hand-picked selection of the most iconic motorcycles available right now.
         </p>
@@ -161,78 +156,115 @@
         <!-- CARD 1 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/kawasiki-h2r.avif" class="card-img-top">
+            <img src="./img/kawasaki-ninja-h2r.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">KAWASAKI</span>
-                <span>₹35,00,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-light">KAWASAKI</span>
+                <small class="text-danger"><del>₹ 95,74,930</del></small>
               </div>
 
               <h5 class="card-title mt-2">Ninja H2</h5>
 
-              <p class="text-secondary">998 CC • 400 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 90,74,930
+              </p>
 
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" 
+                data-name="Ninja H2" 
+                data-price="9074930"
+                data-img="./img/kawasaki-ninja-h2r.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
 
             </div>
           </div>
         </div>
-
 
         <!-- CARD 2 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/bmw-s1000rr.avif" class="card-img-top">
+            <img src="./img/bmw-s1000rr.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">BMW</span>
-                <span>₹20,50,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">BMW</span>
+                <small class="text-danger"><del>₹ 26,79,928</del></small>
               </div>
 
-              <h5 class="card-title mt-2">S1000RR</h5>
+              <h5 class="card-title mt-2">S1000 RR</h5>
 
-              <p class="text-secondary">999 CC • 303 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 24,79,928
+              </p>
 
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+
+                <button class="btn btn-success w-50 add-cart" 
+                data-name="S1000 RR" 
+                data-price="2479928"
+                data-img="./img/bmw-s1000rr.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+
+              </div>
 
             </div>
           </div>
         </div>
 
-
         <!-- CARD 3 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/ducati-v4.avif" class="card-img-top">
+            <img src="./img/ducati-panigale-v4-2025.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">DUCATI</span>
-                <span>₹27,50,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">DUCATI</span>
+                <small class="text-danger"><del>₹ 40,28,883</del></small>
               </div>
 
-              <h5 class="card-title mt-2">Panigale V4</h5>
+              <h5 class="card-title mt-2">PANIGALE V4</h5>
 
-              <p class="text-secondary">1103 CC • 299 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 37,28,883
+              </p>
 
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="PANIGALE V4" data-price="3728883"
+                  data-img="./img/ducati-panigale-v4-2025.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
 
             </div>
           </div>
@@ -242,53 +274,72 @@
         <!-- CARD 4 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/hayabusa.avif" class="card-img-top">
+            <img src="./img/suzuki-hayabusa.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">SUZUKI</span>
-                <span>₹16,50,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">SUZUKI</span>
+                <small class="text-danger"><del>₹ 25,62,234</del></small>
               </div>
 
               <h5 class="card-title mt-2">Hayabusa</h5>
 
-              <p class="text-secondary">1340 CC • 312 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 21,62,234
+              </p>
 
-             
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
-              
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="Hayabusa" data-price="2162234"
+                  data-img="./img/suzuki-hayabusa.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
 
             </div>
           </div>
         </div>
 
-
         <!-- CARD 5 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/yamaha.avif" class="card-img-top">
+            <img src="./img/yamaha-yzf-r15-v3.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">YAMAHA</span>
-                <span>₹20,00,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">YAMAHA</span>
+                <small class="text-danger"><del>₹ 2,02,879</del></small>
               </div>
 
               <h5 class="card-title mt-2">YZF-R1</h5>
 
-              <p class="text-secondary">998 CC • 299 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 1,82,879
+              </p>
 
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="YZF-R1" data-price="182879"
+                  data-img="./img/yamaha-yzf-r15-v3.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
 
             </div>
           </div>
@@ -298,251 +349,216 @@
         <!-- CARD 6 -->
 
         <div class="col-lg-4 col-md-6">
-          <div class="card bg-black text-white border-0">
+          <div class="card bike-card bg-black text-white border-0">
 
-            <img src="./image/bmw-m1000r.avif" class="card-img-top">
+            <img src="./img/ktm-1390.avif" class="card-img-top">
 
             <div class="card-body">
 
-              <div class="d-flex justify-content-between">
-                <span class="text-warning">BMW</span>
-                <span>₹45,00,000</span>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">KTM</span>
+                <small class="text-danger"><del>₹ 26,69,578</del></small>
               </div>
 
-              <h5 class="card-title mt-2">M1000RR</h5>
+              <h5 class="card-title mt-2">KTM 1390 Super Duke R</h5>
 
-              <p class="text-secondary">999 CC • 315 KM/H</p>
+              <p class="text-success fw-bold">
+                ₹ 24,69,578
+              </p>
 
-              <a href="./details/bike-4.html">
-                <button class="btn btn-warning w-100">View Details</button>
-              </a>
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="KTM 1390 Super Duke R" data-price="2469578"
+                  data-img="./img/ktm-1390.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
 
             </div>
           </div>
         </div>
+
+        <!-- CARD 7 -->
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card bike-card bg-black text-white border-0">
+
+            <img src="./img/re-gt-650.avif" class="card-img-top">
+
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">Royal Enfield</span>
+                <small class="text-danger"><del>₹ 5,18,131</del></small>
+              </div>
+
+              <h5 class="card-title mt-2">GT 650</h5>
+
+              <p class="text-success fw-bold">
+                ₹ 4,18,131
+              </p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="GT 650" data-price="418131"
+                  data-img="./img/re-gt-650.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 8 -->
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card bike-card bg-black text-white border-0">
+
+            <img src="./img/hero-xpluse.avif" class="card-img-top">
+
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">HERO</span>
+                <small class="text-danger"><del>₹ 2,07,230</del></small>
+              </div>
+
+              <h5 class="card-title mt-2">Xpulse 210</h5>
+
+              <p class="text-success fw-bold">
+                ₹ 1,97,230
+              </p>
+
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="Xpulse 210" data-price="197230"
+                  data-img="./img/hero-xpluse.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 9 -->
+
+        <div class="col-lg-4 col-md-6">
+          <div class="card bike-card bg-black text-white border-0">
+
+            <img src="./img/bajaj-dominar.avif" class="card-img-top">
+
+            <div class="card-body">
+
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary text-white">BAJAJ</span>
+                <small class="text-danger"><del>₹ 2,93,333</del></small>
+              </div>
+
+              <h5 class="card-title mt-2">Dominar 400</h5>
+
+              <p class="text-success fw-bold">
+                ₹ 2,93,333
+              </p>
+
+              <p class="text-secondary small"></p>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-success w-50 add-cart" data-name="Dominar 400" data-price="293333"
+                  data-img="./img/bajaj-dominar.avif">
+                  🛒 Add
+                </button>
+
+                <a href="./details/bike-4.html" class="w-50">
+                  <button class="btn btn-light w-100">View</button>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+
 
 
       </div>
 
     </div>
   </section>
-  
-  <section class="py-5 bg-black">
-    <div class="container text-center">
-  
-      <div class="row g-4">
-  
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold">60+</h2>
-          <p class="text-secondary">PREMIUM MODELS</p>
-        </div>
-  
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold">2.5K</h2>
-          <p class="text-secondary">HAPPY RIDERS</p>
-        </div>
-  
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold">15+</h2>
-          <p class="text-secondary">TOP BRANDS</p>
-        </div>
-  
-        <div class="col-md-3 col-6">
-          <h2 class="fw-bold">50+</h2>
-          <p class="text-secondary">SERVICE CENTERS</p>
-        </div>
-  
-      </div>
-  
-    </div>
 
+  <!-- history BIKE -->
+
+  <section class="history-section bg-black" id="moreContent">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- Left Content -->
+        <div class="col-lg-6 text-secondary">
+          <h1 class="history-title mb-4 text-light">The Evolution of Bikes</h1>
+
+          <p>
+            The evolution of bikes is a fascinating journey that reflects human innovation and the desire for faster,
+            easier
+            transportation. From simple wooden structures to modern high-performance machines, bikes have come a long
+            way over the
+            years.
+          </p>
+
+          <p>
+            The earliest form of a bike was invented in 1817 by Karl Drais. It was called the “Draisine” or “running
+            machine.” This
+            early version had no pedals; riders pushed themselves forward using their feet. Although it was basic, it
+            laid the
+            foundation for future developments.
+          </p>
+
+          <div id="extraContent" class="hidden-histor">
+            <p>
+              By the 1870s, the “penny-farthing” bike was introduced. It had a large front wheel and a small rear wheel.
+              While it
+              allowed faster speeds, it was dangerous and difficult to ride, especially for beginners.
+            </p>
+            <p>
+              The modern bicycle design began to take shape in the late 19th century with the invention of the “safety
+              bicycle.” It
+              featured two equal-sized wheels, a chain drive, and better balance. This design is still used in most
+              bikes today.
+            </p>
+          </div>
+          <button id="toggleBtn" class="btn btn-outline-success mt-3 px-4 " onclick="toggleContent()">
+            Learn More
+          </button>
+        </div>
+
+        <!-- Right Image -->
+        <div class="col-lg-6 mt-4 mt-lg-0">
+          <img src="./img/bike-evolution.webp" class="img-fluid rounded" alt="Bike evolution">
+        </div>
+
+      </div>
+    </div>
   </section>
 
-  <!-- SEARCH SECTION -->
-    
-    <section class="py-5 bg-dark" id="your-ride">
-      <div class="container">
-    
-        <!-- <div class="text-center mb-5">
-          <h2 ></h2>
-          <input type="text" class="w-100 h-2" placeholder="Search your bike here.e.g.">
-          <p class="text-secondary"></p>
-        </div> -->
-    
-        <div class="row g-4">
-    
-          <!-- CARD 1 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/kawasiki-h2r.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">KAWASAKI</span>
-                  <span>₹35,00,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">Ninja H2</h5>
-    
-                <p class="text-secondary">998 CC • 400 KM/H</p>
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-              </div>
-            </div>
-          </div>
-    
-    
-          <!-- CARD 2 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/bmw-s1000rr.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">BMW</span>
-                  <span>₹20,50,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">S1000RR</h5>
-    
-                <p class="text-secondary">999 CC • 303 KM/H</p>
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-              </div>
-            </div>
-          </div>
-    
-    
-          <!-- CARD 3 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/ducati-v4.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">DUCATI</span>
-                  <span>₹27,50,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">Panigale V4</h5>
-    
-                <p class="text-secondary">1103 CC • 299 KM/H</p>
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-              </div>
-            </div>
-          </div>
-    
-    
-          <!-- CARD 4 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/hayabusa.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">SUZUKI</span>
-                  <span>₹16,50,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">Hayabusa</h5>
-    
-                <p class="text-secondary">1340 CC • 312 KM/H</p>
-    
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-    
-              </div>
-            </div>
-          </div>
-    
-    
-          <!-- CARD 5 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/yamaha.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">YAMAHA</span>
-                  <span>₹20,00,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">YZF-R1</h5>
-    
-                <p class="text-secondary">998 CC • 299 KM/H</p>
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-              </div>
-            </div>
-          </div>
-    
-    
-          <!-- CARD 6 -->
-    
-          <div class="col-lg-3 col-md-6">
-            <div class="card bg-black text-white border-0">
-    
-              <img src="./image/bmw-m1000r.avif" class="card-img-top">
-    
-              <div class="card-body">
-    
-                <div class="d-flex justify-content-between">
-                  <span class="text-warning">BMW</span>
-                  <span>₹45,00,000</span>
-                </div>
-    
-                <h5 class="card-title mt-2">M1000RR</h5>
-    
-                <p class="text-secondary">999 CC • 315 KM/H</p>
-    
-                <a href="./details/bike-4.html">
-                  <button class="btn btn-warning w-100">View Details</button>
-                </a>
-    
-              </div>
-            </div>
-          </div>
-    
-    
-        </div>
-    
-      </div>
-    </section>
 
   <!-- Features -->
 
-  <section class="py-5">
+
+  <section class="py-5 custom-feaures">
 
     <div class="container">
 
@@ -550,7 +566,7 @@
 
 
 
-        <div class="col-md-4">
+        <div class="col-md-4" data-bs-toggle="modal" data-bs-target="#exampleModal-1">
 
           <div class="feature-card text-center">
 
@@ -569,7 +585,7 @@
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-md-4" data-bs-toggle="modal" data-bs-target="#exampleModal-2">
 
           <div class="feature-card text-center">
 
@@ -588,7 +604,7 @@
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-md-4" data-bs-toggle="modal" data-bs-target="#exampleModal-3">
 
           <div class="feature-card text-center">
 
@@ -610,12 +626,214 @@
 
     </div>
 
-  </section>
+    <div>
+      <!-- Button trigger modal -->
+      
+      <!-- ==== Modal 1 ==== -->
+      
+      <div class="modal fade " id="exampleModal-1" tabindex="-1" aria-labelledby="exampleModalLabel-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content  modal-bg-1 text-white">
+      
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel-1">Certified Quality</h5>
+              <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
+            </div>
+      
+            <div class="modal-body">
+              <p>Every bike in our showroom is carefully selected and thoroughly inspected to ensure the highest standards
+                of quality and
+                performance. We follow a strict 150-point inspection process carried out by experienced and certified
+                technicians, where
+                each component—from the engine to the smallest detail—is checked for safety, durability, and efficiency. Our
+                team also
+                verifies the bike's service history, documents, and overall condition to maintain complete transparency.</p>
+              <p>Only bikes that
+                meet our quality standards are approved and displayed in our showroom. This careful process ensures that
+                every customer
+                receives a reliable and road-ready vehicle. With our certified quality promise, you can enjoy a smooth,
+                safe, and
+                confident riding experience every time you hit the road.</p>
+            </div>
+      
+            <div class="modal-footer border-1 justify-content-center">
+              <a href="./certificate.html" class="btn btn-warning fw-bold px-4">
+                Certified Quality
+              </a>
+            </div>
+      
+          </div>
+        </div>
+      </div>
+      
+      <!-- ==== Modal 2 ==== -->
+      
+      <div class="modal fade" id="exampleModal-2" tabindex="-1" aria-labelledby="exampleModalLabel-2" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content modal-bg-2 text-white">
+      
+            <div class="modal-header">
+              <h5 class="modal-title fw-bold" id="exampleModalLabel-2">Pan-India Delivery</h5>
+              <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
+            </div>
+      
+            <div class="modal-body">
+              <div class=" text-center p-4 shadow rounded text-white">
+      
+                <i class="bi bi-truck fs-1 "></i>
+      
+                <h4 class="mt-3 text-warning"> Delivery in 3 - 7 Days</h4>
+      
+                <p>
+                  Safe doorstep delivery across India with secure transport.
+                </p>
+      
+                <ul class="list-unstyled">
+                  <li>✔ Doorstep Delivery</li>
+                  <li>✔ Secure Containers</li>
+                  <li>✔ Nationwide Service</li>
+                  <li>✔ 100% Safe Transport</li>
+                  <li>✔ Insured Delivery</li>
+                </ul>
+              </div>
+            </div>
+      
+            <div class="modal-footer border-1 justify-content-center">
+              <a href="./bike.html" class="btn btn-warning fw-bold px-4">
+                Book Now 🚀
+              </a>
+            </div>
+      
+          </div>
+        </div>
+      </div>
+      
+      <!-- ==== Modal 3 ==== -->
+      
+      <div class="modal fade" id="exampleModal-3" tabindex="-1" aria-labelledby="exampleModalLabel-3">
+        <div class="modal-dialog">
+          <div class="modal-content modal-bg-3 text-white">
+      
+            <!-- HEADER -->
+            <div class="modal-header border-0">
+              <h5 class="modal-title fw-bold" id="exampleModalLabel-3">
+                24/7 Roadside Assist
+              </h5>
+              <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
+            </div>
+      
+      
+            <div class="modal-body text-center">
+      
+      
+              <a href="tel:8524075790" class="btn btn-danger mb-3">
+                <i class="bi bi-telephone"></i>
+                Call Now
+              </a>
+      
+              <p>We're always ready to help you anytime, anywhere.</p>
+      
+              <form>
+                <div class="mb-3 text-start">
+                  <label class="form-label">Your Problem</label>
+                  <input type="text" class="form-control" placeholder="Describe your issue...">
+                </div>
+      
+                <button type="submit" class="btn btn-success w-100">
+                  Submit Request
+                </button>
+              </form>
+      
+            </div>
+      
+      
+            <div class="modal-footer border-1 justify-content-center">
+              <a href="./contact.html" class="btn btn-warning fw-bold px-4">
+                Contact
+              </a>
+            </div>
+      
+          </div>
+        </div>
+      </div>
+    </div>
 
+  </section>
 
   
 
-<!-- Footer -->
+  <!-- VIDEO REFFER -->
+
+  <section class="video-section py-5 text-white">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <!-- LEFT (VIDEO) -->
+        <div class="col-lg-6 mb-4 mb-lg-0 col-md-12">
+          <div class="ratio ratio-16x9">
+            <iframe src="https://www.youtube.com/embed/UOPOQW79xag" title="YouTube video player"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <!-- RIGHT (CONTENT) -->
+        <div class="col-lg-6 col-md-12">
+          <h2 class="video-title mb-3">The Joy of a Bike Ride</h2>
+
+          <p>
+            A bike ride is one of the simplest and most enjoyable activities in life.
+          </p>
+
+          <p>
+            Riding a bike improves fitness, strengthens muscles, and keeps the heart healthy.
+          </p>
+
+          <p>
+            Bike rides help explore nature and enjoy fresh air.
+          </p>
+
+          <a href="#" class="btn btn-warning mt-3">Watch More</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Number Track Add -->
+
+  <section class="py-5 section-track-add ">
+    <div class="container text-center">
+
+      <div class="row g-4">
+
+        <div class="col-md-3 col-6">
+          <h2 class="fw-bold">60+</h2>
+          <p class="text-warning">PREMIUM MODELS</p>
+        </div>
+
+        <div class="col-md-3 col-6">
+          <h2 class="fw-bold">2.5K</h2>
+          <p class="text-warning">HAPPY RIDERS</p>
+        </div>
+
+        <div class="col-md-3 col-6">
+          <h2 class="fw-bold">15+</h2>
+          <p class="text-warning">TOP BRANDS</p>
+        </div>
+
+        <div class="col-md-3 col-6">
+          <h2 class="fw-bold">50+</h2>
+          <p class="text-warning">SERVICE CENTERS</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
 
   <footer class="footer pt-5 pb-3">
 
@@ -701,7 +919,6 @@
     </div>
 
   </footer>
-
 
   <!-- Bootstrap JS -->
 

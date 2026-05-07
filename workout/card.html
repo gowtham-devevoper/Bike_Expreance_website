@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Bikes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #1a1a1a;
+      font-family: sans-serif;
+    }
+
+    .section {
+      padding: 24px 20px;
+      background: #1e1e1e;
+    }
+
+    .section-title {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid #333;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      color: #888;
+      font-size: 13px;
+      font-weight: 600;
+      padding-bottom: 10px;
+      cursor: pointer;
+      letter-spacing: .5px;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+    }
+
+    .tab.active {
+      color: #00c896;
+      border-bottom: 2px solid #00c896;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform .4s ease;
+      gap: 0;
+    }
+
+    .bike-card {
+      min-width: calc(25% - 8px);
+      margin-right: 12px;
+      background: #2a2a2a;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #333;
+    }
+
+    .bike-placeholder {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bike-body {
+      padding: 16px;
+    }
+
+    .bike-name {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bike-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .price {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .onwards {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .location {
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    .check-btn {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid #00c896;
+      background: transparent;
+      color: #00c896;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .check-btn:hover {
+      background: #00c896;
+      color: #1a1a1a;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background .2s;
+    }
+
+    .nav-btn:hover {
+      background: #444;
+    }
+
+    .nav-prev {
+      left: -6px;
+    }
+
+    .nav-next {
+      right: -6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="section">
+    <h2 class="section-title">Featured Bikes</h2>
+    <div class="tabs">
+      <div class="tab active" onclick="setTab(this,'trending')">TRENDING</div>
+      <div class="tab" onclick="setTab(this,'popular')">POPULAR</div>
+      <div class="tab" onclick="setTab(this,'electric')">ELECTRIC</div>
+      <div class="tab" onclick="setTab(this,'upcoming')">UPCOMING</div>
+    </div>
+    <div class="carousel-wrapper">
+      <button class="nav-btn nav-prev" onclick="slide(-1)">&#8249;</button> 
+      <div class="carousel-track" id="track"></div>
+      <button class="nav-btn nav-next" onclick="slide(1)">&#8250;</button>
+    </div>
+  </div>
+
+  ========================
+  <section class="container py-5">
+  
+    <h2 class="text-center mb-4">Featured Bikes</h2>
+  
+    <div class="slider-wrapper position-relative">
+  
+      <section class="py-5 bg-dark text-white">
+        <div class="container">
+          <div class="row g-4" id="bikeList">
+  
+            <!-- BIKE 1 -->
+            <div class="col-md-4 bike-card" data-name="yamaha r15">
+              <div class="card bg-black text-white">
+                <img src="./image/bike1.png" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Yamaha R15</h5>
+                </div>
+              </div>
+            </div>
+  
+            <!-- BIKE 2 -->
+            <div class="col-md-4 bike-card" data-name="ktm rc 390">
+              <div class="card bg-black text-white">
+                <img src="./image/bike2.png" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>KTM RC 390</h5>
+                </div>
+              </div>
+            </div>
+  
+            <!-- BIKE 3 -->
+            <div class="col-md-4 bike-card" data-name="royal enfield classic 350">
+              <div class="card bg-black text-white">
+                <img src="./image/bike3.png" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Classic 350</h5>
+                </div>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+      </section>
+  
+  
+  </section>
+  ========================
+
+  <script>
+    const data = {
+      trending: [
+        { name: "Bajaj Pulsar N160", price: "₹1,42,595", img: "pulsar.png" },
+        { name: "Royal Enfield Hunter 350", price: "₹1,65,559", img: "hunter.png" },
+        { name: "Royal Enfield Classic 350", price: "₹2,19,993", img: "classic.png" },
+        { name: "Honda CB300R", price: "₹2,55,000", img: "cb300r.png" },
+        { name: "Yamaha MT-15 V2", price: "₹1,74,900", img: "mt15.png" },
+      ],
+      popular: [
+        { name: "Honda Activa 6G", price: "₹74,900", img: "activa.png" },
+        { name: "TVS Jupiter 125", price: "₹80,499", img: "jupiter.png" },
+        { name: "Suzuki Access 125", price: "₹82,900", img: "access.png" },
+        { name: "Hero Splendor Plus", price: "₹75,990", img: "splendor.png" },
+        { name: "Bajaj Platina 110", price: "₹64,990", img: "platina.png" },
+      ],
+      electric: [
+        { name: "Ola S1 Pro", price: "₹1,39,999", img: "olas1.png" },
+        { name: "Ather 450X", price: "₹1,54,999", img: "ather.png" },
+        { name: "TVS iQube ST", price: "₹1,27,290", img: "iqube.png" },
+        { name: "Simple One", price: "₹1,49,999", img: "simple.png" },
+        { name: "Hero Vida V1 Pro", price: "₹1,45,990", img: "vida.png" },
+      ],
+      upcoming: [
+        { name: "KTM 390 Adventure X", price: "₹3,50,000*", img: "ktm.png" },
+        { name: "Royal Enfield Guerrilla 450", price: "₹2,39,000*", img: "guerrilla.png" },
+        { name: "Bajaj Pulsar NS400Z", price: "₹1,85,000*", img: "ns400.png" },
+        { name: "Honda CB350RS BS7", price: "₹2,10,000*", img: "cb350.png" },
+        { name: "Triumph Speed 400 S", price: "₹2,55,000*", img: "triumph.png" },
+      ]
+    };
+
+    let current = 0, activeTab = 'trending';
+
+    function renderCards() {
+      const bikes = data[activeTab];
+      const track = document.getElementById('track');
+      track.innerHTML = '';
+      bikes.forEach(b => {
+        const card = document.createElement('div');
+        card.className = 'bike-card';
+        card.innerHTML = `
+
+      <div class="bike-placeholder">
+        <img src=".images/${b.img}" alt="${b.name}" style="max-height:160px;object-fit:contain;" 
+             onerror="this.style.display='none'">
+      </div>
+      <div class="bike-body">
+        <div class="bike-name">${b.name}</div>
+        <div class="bike-price">
+          <span class="price">${b.price}</span>
+          <span class="onwards">Onwards</span>
+        </div>
+        <div class="location">On-Road Price, Coimbatore</div>
+        <button class="check-btn">Check On-Road Price</button>
+      </div>`;
+
+        track.appendChild(card);
+      });
+      current = 0;
+      updateSlide();
+    }
+
+    function updateSlide() {
+      const track = document.getElementById('track');
+      const cards = track.querySelectorAll('.bike-card');
+      const max = Math.max(0, cards.length - 3);
+      current = Math.max(0, Math.min(current, max));
+      const w = cards[0] ? cards[0].offsetWidth + 12 : 0;
+      track.style.transform = `translateX(-${current * w}px)`;
+    }
+
+    function slide(dir) { current += dir; updateSlide(); }
+
+    function setTab(el, tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      activeTab = tab;
+      renderCards();
+    }
+
+    renderCards();
+    window.addEventListener('resize', updateSlide);
+
+  </script>
+</body>
+
+</html>

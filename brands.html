@@ -2,46 +2,102 @@
 <html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>MotoVault - Premium Motorcycle Showroom</title>
-
+  <title>BikeExpress - Premium Motorcycle Showroom</title>
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-
   <!-- Custom CSS -->
   <link rel="stylesheet" href="./css/style.css">
-
+  <!-- Font Awesome  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 </head>
+<style>
+  /* SLIDER */
+  .slider-wrapper {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-slider {
+    display: flex;
+    gap: 15px;
+    transition: 0.5s;
+  }
+
+  /* CARD */
+  .bike-card {
+    min-width: 250px;
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .bike-card img {
+    width: 100%;
+    border-radius: 10px;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  /* BUTTONS */
+  .nav-btn {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    background: #ffc107;
+    border: none;
+    padding: 10px 15px;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  .left-btn {
+    left: 0;
+  }
+
+  .right-btn {
+    right: 0;
+  }
+
+  /* MOBILE */
+  @media(max-width:768px) {
+    .bike-card {
+      min-width: 80%;
+    }
+  }
+</style>
 
 <body>
+  <!-- Bootstrap ====== Navbar ====== -->
 
-  <!-- HERO SECTION -->
-
-  <!-- Bootstrap Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
 
     <div class="container">
 
       <!-- Logo -->
+
       <a class="navbar-brand fw-bold" href="./index.html">
-        Bike <span class="text-warning">Xpress</span>
+       
+        <span class="text-white">
+          Bike</span> <span class="text-warning">Xpress</span>
       </a>
 
       <!-- Toggle -->
+
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
 
+      <!-- hamburger icon div -->
       <div class="collapse navbar-collapse" id="navbarMenu">
 
         <!-- MENU (After Login) -->
 
-        <ul class="navbar-nav ms-auto" id="menuAfterLogin" style="display:block;">
+        <ul class="navbar-nav ms-auto " id="menuAfterLogin" style="display:none;">
           <li class="nav-item">
             <a class="nav-link " href="./index.html">Home</a>
           </li>
@@ -51,12 +107,9 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link " href="./showrooms.html">Showrooms</a>
-          </li>
-
-          <li class="nav-item">
             <a class="nav-link active" href="./brands.html">Brands</a>
           </li>
+
 
           <li class="nav-item">
             <a class="nav-link" href="./calculator.html">EMI Calculator</a>
@@ -70,25 +123,34 @@
             <a class="nav-link" href="./about.html">About</a>
           </li>
 
+          <li class="nav-item ms-3">
+            <a href="./cart.html" class="nav-link position-relative">
+              🛒
+              <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                0
+              </span>
+            </a>
+          </li>
+
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="" role="button"
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
               data-bs-toggle="dropdown">
               <span class="me-2">👤</span>
               <span id="username"></span>
             </a>
 
             <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item" href="./profile.html">Profile</a></li>
+              <li><a class="dropdown-item text-primary" href="./profile.html">Profile</a></li>
               <li>
                 <hr class="dropdown-divider">
               </li>
-              <li><a class="dropdown-item text-danger" href="./index.html" onclick="logout()">Logout</a></li>
+              <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
             </ul>
           </li>
 
-          <li class="nav-item">
+          <!-- <li class="nav-item">
             <button class="btn btn-sm btn-outline-light ms-2" onclick="toggleTheme()">🌙</button>
-          </li>
+          </li> -->
 
         </ul>
 
@@ -109,15 +171,1636 @@
     </div>
 
   </nav>
+    <!-- ==== Brands name ==== -->
+
+      <section class="container pt-5">
+        <h2 class="text-center mb-4 pt-2 text-warning brand-head">BRAND</h2>
+        <h3 class=""></h3>
+        <div class="slider-wrapper position-relative">
+      
+          <!-- LEFT BUTTON -->
+          <button class="nav-btn left-btn" onclick="slideLeft()">❮</button>
+      
+          <!-- CARD TRACK -->
+          <div class="card-slider" id="slider">
+      
+            <!-- CARD -->
+              <!-- B1 -->
+              
+              <div class="col-md-3 brads-card" data-name="royal enfield">
+                <div class="card text-white bg-black">
+                  <img src="./img/brands/royal-enfield.avif" class="card-img-top">
+                  <div class="card-body text-center">
+                    <h5>Royal Enfield</h5>
+                  </div>
+                </div>
+              </div>
+      
+            <!-- B1 -->
+    
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/yamaha.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Yamaha</h5>
+                </div>
+              </div>
+            </div>
+
+            <!-- B1 -->
+            
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/kawasaki.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Kawasaki</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B2 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/bajaj.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Bajaj</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B3 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/bmw.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>BMW</h5>
+                </div>
+              </div>
+            </div>
+            
+            <!-- B1 -->
+            
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/tvs.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>TVS</h5>
+                </div>
+              </div>
+            </div>
+            <!-- B15 -->
+            
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/honda.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Honda</h5>
+                </div>
+              </div>
+            </div>
+
+            <!-- B1 -->
+            
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/jawa.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Jawa</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B3 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/ampere.avif " class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>AmpereW</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B4 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/ather.avif " class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Ather</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B5 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/Benelli.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Benelli</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B6 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/bounce.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Bounce</h5>
+                </div>
+              </div>
+            </div>
+      
+      
+            <!-- B7 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/brixton-motorcycles.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Brixton</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B8 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/bsa.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>BSA</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B8 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/cfmoto.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>CFMOTO</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B9 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/ducati.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Ducati</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B10 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/triumph.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Triumph</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B11 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/ola.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Ola</h5>
+                </div>
+              </div>
+            </div>
+            <!-- B12 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/ferrato.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Ferrato</h5>
+                </div>
+              </div>
+            </div>
+            <!-- B13 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/hero.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Hero</h5>
+                </div>
+              </div>
+            </div>
+      
+            <!-- B14 -->
+      
+            <div class="col-md-3 brads-card" data-name="royal enfield">
+              <div class="card text-white bg-black">
+                <img src="./img/brands/evolet.avif" class="card-img-top">
+                <div class="card-body text-center">
+                  <h5>Evolet</h5>
+                </div>
+              </div>
+            </div>
+      
+            
+      
+          </div>
+      
+          <!-- RIGHT BUTTON -->
+          <button class="nav-btn right-btn" onclick="slideRight()">❯</button>
+      
+        </div>
+      
+      </section>
+    
+  <!-- TITLE -->
+
+  <section class="showroom">
+
+    <p>Trending Bikes of 2026</p>
+
+    <!-- FILTER BUTTONS -->
+
+    <div class="filters">
+
+      <button class="filter-btn" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="sports">SPORTS</button>
+      <button class="filter-btn" data-filter="milege">MILEGE</button>
+      <button class="filter-btn" data-filter="cruisers">CRUISERS</button>
+      <button class="filter-btn" data-filter="scooters">SCOOTERS</button>
+
+    </div>
+
+
+    <!-- BIKES -->
+
+    <div class="bike-grid">
+
+      <!-- SPORTS -->
+
+      <!-- C-1 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="bajaj" data-model="pulsar n160" data-price="9074930"
+        data-category="sports">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/Bajaj Pulsar N160.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">BAJAJ</span>
+              <small class="text-danger"><del>₹ 1,72,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Pulsar N160</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,42,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Pulsar N160" data-price="142595"
+                data-img="./img/Bajaj Pulsar N160.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="tvs" data-model="sport" data-price="70000"
+        data-category="milege">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/tvs sports.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">TVS</span>
+              <small class="text-danger"><del>₹ 82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Sport</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 72,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="tvs sport" data-price="72595"
+                data-img="./img/tvs sports.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="guerrilla 450"
+        data-price="300000" data-category="cruisers">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/guerrilla-450-re.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Royal enfield</span>
+              <small class="text-danger"><del>₹ 3,02,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Guerrilla 450</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 3,00,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Guerrilla 450" data-price="300595"
+                data-img="./img/guerrilla-450-re.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="bullet 350" data-price="300000"
+        data-category="cruisers">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/bullet-re.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Royal enfield</span>
+              <small class="text-danger"><del>₹ 2,52,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Bullet 350</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,00,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="bullet 350" data-price="200595"
+                data-img="./img/bullet-re.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- C-3 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja h2r" data-price="9074930"
+        data-category="sports">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/kawasaki-ninja-h2r.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">KAWASAKI</span>
+              <small class="text-danger"><del>₹ 95,74,930</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Ninja H2R</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 90,74,930
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Ninja H2R" data-price="9074930"
+                data-img="./img/kawasaki-ninja-h2r.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="jawa" data-model="42 bobber" data-price="300000"
+        data-category="cruisers">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/42-bobber-jawa.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Jawa</span>
+              <small class="text-danger"><del>₹ 2,82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">42 Bobber</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,60,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="42 Bobber" data-price="260595"
+                data-img="./img/bullet-re.avif">
+                🛒 Add
+              </button>
+
+              <a href="./img/42-bobber-jawa.avif" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+      <!-- C-3 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="yamaha" data-model="r15" data-price="200000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/r15.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">YAMAHA</span>
+              <small class="text-danger"><del>₹ 2,20,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">R 15</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,10,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="R 15" data-price="210000"
+                data-img="./img/r15.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="super-meteor-650"
+        data-price="500000" data-category="cruisers">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/royalenfield-super-meteor-650.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Royal Enfield</span>
+              <small class="text-danger"><del>₹ 5,82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Super Meteor 650</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 4,60,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Super Meteor 650" data-price="460595"
+                data-img="./img/bullet-re.avif">
+                🛒 Add
+              </button>
+
+              <a href="./img/royalenfield-super-meteor-650.avif" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+      <!-- C-4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="bajaj" data-model="platina 100" data-price="70000"
+        data-category="milege">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/platina-100-bajaj.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Bajaj</span>
+              <small class="text-danger"><del>₹ 92,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Platina 100</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 82,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="bajaj palatina100" data-price="82595"
+                data-img="./img/platina-100-bajaj.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="duke 250" data-price="250000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/ktm-duke-250.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">KTM</span>
+              <small class="text-danger"><del>₹ 2,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Duke 250</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,20,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Duke 250" data-price="220000"
+                data-img="./img/ktm-duke-250.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="yamaha" data-model="mt15" data-price="200000"
+        data-category="sports">
+
+        <div class="card  my-2 bg-black text-white border-0">
+
+          <img src="./img/mt15.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">YAMAHA</span>
+              <small class="text-danger"><del>₹ 2,10,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">MT 15</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="MT 15" data-price="200000"
+                data-img="./img/mt15.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="bajaj" data-model="dominar400" data-price="400000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/bajaj-dominar.avif" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Bajaj</span>
+              <small class="text-danger"><del>₹ 4,20,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Dominar 400</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 4,05,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Dominar 400" data-price="405000"
+                data-img="./img/bajaj-dominar.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="hero" data-model="splendor plus" data-price="70000"
+        data-category="milege">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/splendor-plus-hero.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Hero</span>
+              <small class="text-danger"><del>₹ 82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Splendor Plus</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 72,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="hero splendor-plus" data-price="72595"
+                data-img="./img/splendor-plus-hero.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="royal enfield" data-model="classic350" data-price="250000"
+        data-category="cruisers">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/350-re.jpg" class="card-img-top">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Royal Enfield</span>
+              <small class="text-danger"><del>₹ 2,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Classic 350</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,10,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Classic 350" data-price="210000"
+                data-img="./img/350-re.jpg">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 1 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="royal enfield" data-model="flying flea c6"
+        data-price="300000" data-category="cruisers">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/flying-re.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Royal Enfield</span>
+              <small class="text-danger"><del>₹ 2,80,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Flying Flea C6</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 2,70,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Flying Flea C6" data-price="270000"
+                data-img="./img/flying-re.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- C-4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="bajaj" data-model="ct 100" data-price="70000"
+        data-category="milege">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/ct-110-bajaj.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Bajaj</span>
+              <small class="text-danger"><del>₹ 82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">CT 100</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 72,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="bajaj ct100" data-price="72595"
+                data-img="./img/splendor-plus-hero.avif">
+                🛒 Add
+              </button>
+
+              <a href="./img/ct-110-bajaj.avif" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ola" data-model="s1x" data-price="80000"
+        data-category="scooters">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/s1-x-ola.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">OLA</span>
+              <small class="text-danger"><del>₹ 80,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">S1 X</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 75,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="S1 X" data-price="75000"
+                data-img="./img/s1-x-ola.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- CARD 3 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ola" data-model="roadster" data-price="100000"
+        data-category="scooters">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/roadster-ola.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">OLA</span>
+              <small class="text-danger"><del>₹ 1,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Roadster</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,20,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Roadster" data-price="120000"
+                data-img="./img/roadster-ola.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="bajaj" data-model="chetak" data-price="150000"
+        data-category="scooters">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/chetak-bajaj.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Bajaj</span>
+              <small class="text-danger"><del>₹ 1,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Chetak</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,20,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Chetak" data-price="120000"
+                data-img="./img/chetak-bajaj.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- C-4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card " data-brand="hero" data-model="hf deluxe" data-price="70000"
+        data-category="milege">
+
+        <div class="card my-2  bg-black text-white border-0">
+
+          <img src="./img/hf-deluxe-hero.avif" class="card-img-top bg-white">
+
+          <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Hero</span>
+              <small class="text-danger"><del>₹ 82,595</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">HF Deluxe</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 72,595
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="hero hf deluxe" data-price="72595"
+                data-img="./img/hf-deluxe-hero.avif">
+                🛒 Add
+              </button>
+
+              <a href="./img/ct-110-bajaj.avif" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="tvs" data-model="iqube" data-price="150000"
+        data-category="scooters">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/iqube-tvs.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">TVS</span>
+              <small class="text-danger"><del>₹ 1,20,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">iQube</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,10,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="iQube" data-price="110000"
+                data-img="./img/iqube-tvs.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ulrtaviolette" data-model="f77" data-price="200000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/ultraviolette-f77.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Ulrtaviolette</span>
+              <small class="text-danger"><del>₹ 2,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">F77</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,90,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Ulrtaviolette F77" data-price="190000"
+                data-img="./img/ultraviolette-f77.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ather" data-model="rizta" data-price="150000"
+        data-category="scooters">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/rizta-ather.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Ather</span>
+              <small class="text-danger"><del>₹ 1,40,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Rizta</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,20,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Rizta" data-price="120000"
+                data-img="./img/rizta-ather.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- CARD 8 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="hop" data-model="oxo" data-price="150000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/oxo-hop.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Hop</span>
+              <small class="text-danger"><del>₹ 1,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">OXO</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 1,15,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="OXO" data-price="115000"
+                data-img="./img/oxo-hop.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 1 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="bmw" data-model="m1000r" data-price="3900000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/bmw-m1000r.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">BMW</span>
+              <small class="text-danger"><del>₹ 39,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">M1000R</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 38,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="M1000R" data-price="3800000"
+                data-img="./img/bmw-m1000r.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja zx 10r" data-price="2500000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/kawasaki-ninja-zx-10r.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Kawasaki</span>
+              <small class="text-danger"><del>₹ 25,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Ninja ZX 10R</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 24,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Ninja ZX 10R" data-price="2400000"
+                data-img="./img/kawasaki-ninja-zx-10r.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="suzuki" data-model="hayabusa" data-price="2000000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/suzuki-hayabusa.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Suzuki</span>
+              <small class="text-danger"><del>₹ 20,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Hayabusa</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 19,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Hayabusa" data-price="1900000"
+                data-img="./img/suzuki-hayabusa.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="triumph" data-model="tiger900" data-price="1600000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/triumph-tiger900.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Triumph</span>
+              <small class="text-danger"><del>₹ 17,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Tiger 900</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 16,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Tiger 900" data-price="1600000"
+                data-img="./img/triumph-tiger900.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="bmw" data-model="f900" data-price="2000000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/f-900-bmw.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">BMW</span>
+              <small class="text-danger"><del>₹ 20,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">F 900</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 19,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="F 900" data-price="1900000"
+                data-img="./img/f-900-bmw.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- CARD 6 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="890adventurer" data-price="2000000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/890-adventure-r-ktm.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">KTM</span>
+              <small class="text-danger"><del>₹ 19,00,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">890 Adventure R</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 17,00,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="890 Adventure R" data-price="1700000"
+                data-img="./img/890-adventure-r-ktm.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- CARD 7 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="supwe duke r 1390" data-price="300000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/ktm-1390.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">ktm</span>
+              <small class="text-danger"><del>₹ 30,40,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Super Duke R 1390</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 39,20,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Super Duke R 1390" data-price="3920000"
+                data-img="./img/ktm-1390.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- CARD 8 -->
+
+      <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja h2r" data-price="400000"
+        data-category="sports">
+
+        <div class="card my-2 bg-black text-white border-0">
+
+          <img src="./img/kawasaki-ninja-h2r.avif" class="card-img-top bg-light">
+
+          <div class="card-body ">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="badge bg-secondary text-light">Kawasaki</span>
+              <small class="text-danger"><del>₹ 39,30,000</del></small>
+            </div>
+
+            <h5 class="card-title mt-2">Ninja H2R</h5>
+
+            <p class="text-success fw-bold">
+              ₹ 38,15,000
+            </p>
+
+            <p class="text-secondary small"></p>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-success w-50 add-cart" data-name="Ninja H2R" data-price="3815000"
+                data-img="./img/kawasaki-ninja-h2r.avif">
+                🛒 Add
+              </button>
+
+              <a href="./details/bike-4.html" class="w-50">
+                <button class="btn btn-light w-100">View</button>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="video-scroll-section py-4 bg-black">
+  <div class="scroll-wrapper">
+
+    <div class="scroll-track">
+
+      <!-- VIDEO 1 -->
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/C1C9rzVDSMA" allowfullscreen></iframe>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/L6cBhnSxxEE" allowfullscreen></iframe>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/-N2U6ePx5I0" allowfullscreen></iframe>
+      </div>
+
+      <!-- VIDEO 4 -->
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/QTafSMMDuvg" allowfullscreen></iframe>
+      </div>
+
+      <!-- DUPLICATE (IMPORTANT for infinite loop) -->
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/C1C9rzVDSMA" allowfullscreen></iframe>
+      </div>
+
+      <div class="video-item">
+        <iframe src="https://www.youtube.com/embed/L6cBhnSxxEE" allowfullscreen></iframe>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 
 
 
+  <script>
+    let scrollAmount = 0;
 
-<!-- Bootstrap JS -->
+    function slideLeft() {
+      const slider = document.getElementById("slider");
+      scrollAmount -= 300;
+      slider.style.transform = `translateX(-${scrollAmount}px)`;
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="./script/app.js"></script>
+      if (scrollAmount < 0) {
+        scrollAmount = 0;
+        slider.style.transform = `translateX(0px)`;
+      }
+    }
+
+    function slideRight() {
+      const slider = document.getElementById("slider");
+      const maxScroll = slider.scrollWidth - slider.clientWidth;
+
+      scrollAmount += 300;
+
+      if (scrollAmount > maxScroll) {
+        scrollAmount = maxScroll;
+      }
+
+      slider.style.transform = `translateX(-${scrollAmount}px)`;
+    }
+
+    // ==== filter shoowroom ====
+
+    const buttons = document.querySelectorAll(".filter-btn");
+    const bikesshow = document.querySelectorAll(".bike-card");
+
+    buttons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        let filter = button.getAttribute("data-filter");
+
+        bikesshow.forEach(bike => {
+
+          if (filter === "all" || bike.dataset.category === filter) {
+            bike.style.display = "block";
+          }
+          else {
+            bike.style.display = "none";
+          }
+
+        });
+
+      });
+
+    });
+
+  </script>
+
+
+  <!-- Bootstrap JS -->
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./script/app.js"></script>
 
 </body>
 
