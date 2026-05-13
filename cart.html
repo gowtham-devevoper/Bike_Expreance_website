@@ -19,9 +19,119 @@
 
 <body>
 
+  <!--====== NAVBAR ====== -->
+  
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+  
+    <div class="container">
+  
+      <!-- Logo -->
+  
+      <a class="navbar-brand fw-bold" href="./index.html">
+  
+        <span class="text-white">
+          Bike</span> <span class="text-warning">Xpress</span>
+      </a>
+  
+      <!-- Toggle -->
+  
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <!-- hamburger icon div -->
+      <div class="collapse navbar-collapse mobile-navbar" id="navbarMenu">
+  
+        <!-- MENU (After Login) -->
+  
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link " href="./index.html">Home</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" href="./bike.html">All Bikes</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" href="./brands.html">Brands</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" href="./calculator.html">EMI Calculator</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" href="./contact.html">Contact</a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" href="./about.html">About</a>
+          </li>
+  
+          <li class="nav-item ms-3 avtive">
+            <a href="./cart.html" class="nav-link position-relative">
+              🛒
+              <span id="cartCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                0
+              </span>
+            </a>
+          </li>
+  
+          <!-- ===== NAVBAR PROFILE BUTTON ===== -->
+  
+          <li class="nav-item dropdown ms-lg-3">
+            <a class="nav-link dropdown-toggle profile-btn" href="./profile.html" role="button" data-bs-toggle="dropdown">
+              <img class="profile-img" src="./img/team-3.jpg" alt="profile-img">
+  
+              <span class="ms-2">Gowtham</span>
+  
+            </a>
+  
+            <!-- Dropdown -->
+            <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+  
+              <li>
+                <a class="dropdown-item" href="./profile.html">
+                  <i class="bi bi-person-circle me-2"></i>
+                  My Profile
+                </a>
+              </li>
+              <li><a class="dropdown-item" href="./cart.html">Carts</a></li>
+              <li><a class="dropdown-item" href="./cart.html">Help & Settings</a></li>
+              <li><a class="dropdown-item" href="./customer.html">Customer Service</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="./cart.html">Orders</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <a class="dropdown-item text-danger" href="./index.html">
+  
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Logout
+  
+                </a>
+              </li>
+  
+            </ul>
+          </li>
+  
+  
+        </ul>
+  
+      </div>
+  
+    </div>
+  
+  </nav>
+
   <!-- Bootstrap ====== Navbar ====== -->
 
-  <div class="container py-5 text-white">
+  <div class="container text-white cart-section" style="margin-top:100px;">
     <h2 class="mb-4">🛒 Your Cart</h2>
   
     <div id="cartItems"></div>
@@ -31,6 +141,221 @@
       <h4>Total: ₹ <span id="cartTotal">0</span></h4>
     </div>
   </div>
+
+  <!-- ===== FOOTER ===== -->
+  
+  <footer class="footer-section pt-5 pb-3">
+  
+    <div class="container">
+  
+      <div class="row g-4">
+  
+        <!-- LOGO -->
+        <div class="col-lg-4 col-md-6">
+  
+          <h2 class="footer-logo">
+            Bike <span> Xpress</span>
+          </h2>
+  
+          <p class="footer-text">
+            Bike Xpress is your premium motorcycle destination.
+            Explore superbikes, sports bikes, cruisers,
+            and adventure machines with trusted service.
+          </p>
+  
+        </div>
+  
+        <!-- QUICK LINKS -->
+        <div class="col-lg-2 col-md-6">
+  
+          <h5 class="footer-title">
+            Quick Links
+          </h5>
+  
+          <ul class="footer-links list-unstyled">
+  
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./bike.html">All Bikes</a></li>
+            <li><a href="./brands.html">Brands</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+  
+          </ul>
+  
+        </div>
+  
+        <!-- CATEGORIES -->
+        <div class="col-lg-3 col-md-6">
+  
+          <h5 class="footer-title">
+            Bike Categories
+          </h5>
+  
+          <ul class="footer-links list-unstyled">
+  
+            <li><a href="./bike.html#bike2-footer">Sports Bikes</a></li>
+            <li><a href="./bike.html#trending_bike">Adventure Bikes</a></li>
+            <li><a href="./brands.html#bike_footer">Cruiser Bikes</a></li>
+            <li><a href="/bike.html#electric_bike">Electric Scooters</a></li>
+            <li><a href="./brands.html">Super Bikes</a></li>
+  
+          </ul>
+  
+        </div>
+  
+        <!-- CONTACT -->
+        <div class="col-lg-3 col-md-6">
+  
+          <h5 class="footer-title">
+            Contact Us
+          </h5>
+  
+          <p class="footer-contact">
+            <i class="bi bi-geo-alt-fill"></i>
+            Anna Nagar, Chennai
+          </p>
+  
+          <p class="footer-contact">
+            <i class="bi bi-telephone-fill"></i>
+            +91 98765 23410
+          </p>
+  
+          <p class="footer-contact">
+            <i class="bi bi-envelope-fill"></i>
+            support@bikexpress.com
+          </p>
+  
+        </div>
+  
+      </div>
+      <br>
+      <!-- brands -->
+  
+      <div class="row g-4">
+  
+  
+        <!-- ===== DOWNLOAD APP SECTION ===== -->
+  
+        <div class="col-lg-6 col-md-6">
+  
+          <h5 class="text-white mb-4 footer-title">
+            Download Mobile
+          </h5>
+  
+          <div class="d-flex gap-3 flex-wrap">
+  
+            <!-- APP STORE -->
+            <a class="footer-img-app" href="https://apps.apple.com/us/app/apple-store/id375380948">
+  
+              <img src="./img/app_store_footer.png" class="store-btn">
+  
+            </a>
+  
+            <!-- PLAY STORE -->
+            <a class="footer-img-app" href="https://play.google.com/store/games?hl=en_IN">
+  
+              <img src="./img/play_store_footer.png" alt="Google Play" class="store-btn">
+  
+            </a>
+  
+          </div>
+  
+        </div>
+  
+        <!-- ===== FOOTER BIKE BRANDS ===== -->
+  
+        <div class="col-lg-3 col-md-6">
+  
+          <h5 class="footer-title">
+            Top Brands
+          </h5>
+  
+          <ul class="footer-links list-unstyled">
+  
+            <li>
+              <a href="./brands.html#yamaha">
+                Yamaha
+              </a>
+            </li>
+  
+            <li>
+              <a href="./brands.html#royal-enfield">
+                Royal Enfield
+              </a>
+            </li>
+  
+            <li>
+              <a href="./brands.html#ktm">
+                KTM
+              </a>
+            </li>
+  
+            <li>
+              <a href="./brands.html#kawasaki">
+                Kawasaki
+              </a>
+            </li>
+  
+            <li>
+              <a href="./brands.html#honda">
+                Honda
+              </a>
+            </li>
+  
+            <li>
+              <a href="./brands.html#tvs">
+                TVS
+              </a>
+            </li>
+  
+          </ul>
+  
+        </div>
+  
+  
+        <!-- SOCIAL -->
+  
+        <div class="col-lg-3 col-md-6">
+          <h5 class="text-white mb-4 footer-title">
+            Contact Us
+          </h5>
+          <div class="social-icons gap-4">
+  
+            <a href="https://www.facebook.com/harrypoter.gm/">
+              <i class="bi bi-facebook"></i>
+            </a>
+  
+            <a href="https://www.instagram.com/codenext_dev/">
+              <i class="bi bi-instagram"></i>
+            </a>
+  
+            <a href="https://www.youtube.com/watch?v=rgyh4BzFxrk">
+              <i class="bi bi-youtube"></i>
+            </a>
+  
+            <a href="https://x.com/?lang=en">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- LINE -->
+      <hr class="footer-line">
+  
+      <!-- COPYRIGHT -->
+      <div class="text-center footer-copy">
+  
+        <h6>© 2026 Bike Xpress. All Rights Reserved.</h6>
+  
+      </div>
+  
+    </div>
+  
+  </footer>
 
 
 

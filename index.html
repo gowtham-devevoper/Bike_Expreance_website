@@ -12,7 +12,11 @@
   <link rel="stylesheet" href="./css/style.css">
   <!-- Font Awesome  -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
 </head>
+
+<style>
+  
 
 </style>
 
@@ -26,7 +30,7 @@
       <!-- Logo -->
 
       <a class="navbar-brand fw-bold" href="./index.html">
-       
+
         <span class="text-white">
           Bike</span> <span class="text-warning">Xpress</span>
       </a>
@@ -38,11 +42,11 @@
       </button>
 
       <!-- hamburger icon div -->
-      <div class="collapse navbar-collapse" id="navbarMenu">
+      <div class="collapse navbar-collapse mobile-navbar" id="navbarMenu">
 
         <!-- MENU (After Login) -->
 
-        <ul class="navbar-nav ms-auto " id="menuAfterLogin" style="display:none;">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item">
             <a class="nav-link active" href="./index.html">Home</a>
           </li>
@@ -70,44 +74,56 @@
           <li class="nav-item ms-3">
             <a href="./cart.html" class="nav-link position-relative">
               🛒
-              <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <span id="cartCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                 0
               </span>
             </a>
           </li>
 
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+          <!-- ===== NAVBAR PROFILE BUTTON ===== -->
+
+          <li class="nav-item dropdown ms-lg-3">
+            <a class="nav-link dropdown-toggle profile-btn" href="./profile.html" role="button"
               data-bs-toggle="dropdown">
-              <span class="me-2">👤</span>
-              <span id="username"></span>
+              <img class="profile-img" src="./img/team-3.jpg" alt="profile-img">
+
+              <span class="ms-2">Gowtham</span>
+
             </a>
 
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item text-primary" href="./profile.html">Profile</a></li>
+            <!-- Dropdown -->
+            <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+
+              <li>
+                <a class="dropdown-item" href="./profile.html">
+                  <i class="bi bi-person-circle me-2"></i>
+                  My Profile
+                </a>
+              </li>
+              <li><a class="dropdown-item" href="./cart.html">Carts</a></li>
+              <li><a class="dropdown-item" href="./cart.html">Help & Settings</a></li>
+              <li><a class="dropdown-item" href="./customer.html">Customer Service</a></li>
               <li>
                 <hr class="dropdown-divider">
               </li>
-              <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+              <li><a class="dropdown-item" href="./cart.html">Orders</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <a class="dropdown-item text-danger" href="./index.html">
+
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Logout
+
+                </a>
+              </li>
+
             </ul>
           </li>
 
-          <!-- <li class="nav-item">
-            <button class="btn btn-sm btn-outline-light ms-2" onclick="toggleTheme()">🌙</button>
-          </li> -->
 
-        </ul>
-
-        <!-- MENU (Before Login) -->
-
-        <ul class="navbar-nav ms-auto" id="menuBeforeLogin">
-          <li class="nav-item">
-            <a class="nav-link" href="./auth/login.html">Login</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="./auth/register.html">Register</a>
-          </li>
         </ul>
 
       </div>
@@ -133,7 +149,7 @@
       </p>
       <div class="buttons">
         <a href="./bike.html" class="btn btn-warning me-3">Explore Collection →</a>
-        <a href="#your-ride" class="btn btn-outline-light">Find Your Ride</a>
+        <a href="./brands.html" class="btn btn-outline-light">Find Your Ride</a>
       </div>
     </div>
 
@@ -176,16 +192,16 @@
               <p class="text-secondary small"></p>
 
               <div class="d-flex gap-2">
-                <button class="btn btn-success w-50 add-cart" 
-                data-name="Ninja H2" 
-                data-price="9074930"
-                data-img="./img/kawasaki-ninja-h2r.avif">
+                <button class="btn btn-success w-50 add-cart" data-name="Ninja H2" data-price="9074930"
+                  data-img="./img/kawasaki-ninja-h2r.avif">
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('ninjaH2R')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -216,16 +232,15 @@
 
               <div class="d-flex gap-2">
 
-                <button class="btn btn-success w-50 add-cart" 
-                data-name="S1000 RR" 
-                data-price="2479928"
-                data-img="./img/bmw-s1000rr.avif">
+                <button class="btn btn-success w-50 add-cart" data-name="S1000 RR" data-price="2479928"
+                  data-img="./img/bmw-s1000rr.avif">
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('bmwS1000rr')">
+                  View Details
+                </button>
 
               </div>
 
@@ -261,9 +276,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('panigaleV4')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -299,9 +316,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('hayabusa')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -336,9 +355,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('yamahaR1')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -374,9 +395,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('ktm1390')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -409,9 +432,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('gt650')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -446,9 +471,11 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('xpulse210')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
@@ -483,18 +510,18 @@
                   🛒 Add
                 </button>
 
-                <a href="./details/bike-4.html" class="w-50">
-                  <button class="btn btn-light w-100">View</button>
-                </a>
+                <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                  onclick="openBikeModal('dominar400')">
+                  View Details
+                </button>
+
               </div>
 
             </div>
           </div>
         </div>
 
-
-
-
+        <!-- ======= next add ======== -->
 
       </div>
 
@@ -628,26 +655,30 @@
 
     <div>
       <!-- Button trigger modal -->
-      
+
       <!-- ==== Modal 1 ==== -->
-      
-      <div class="modal fade " id="exampleModal-1" tabindex="-1" aria-labelledby="exampleModalLabel-1" aria-hidden="true">
+
+      <div class="modal fade " id="exampleModal-1" tabindex="-1" aria-labelledby="exampleModalLabel-1"
+        aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content  modal-bg-1 text-white">
-      
+
             <div class="modal-header">
               <h5 class="modal-title" id="exampleModalLabel-1">Certified Quality</h5>
               <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
             </div>
-      
+
             <div class="modal-body">
-              <p>Every bike in our showroom is carefully selected and thoroughly inspected to ensure the highest standards
+              <p>Every bike in our showroom is carefully selected and thoroughly inspected to ensure the highest
+                standards
                 of quality and
                 performance. We follow a strict 150-point inspection process carried out by experienced and certified
                 technicians, where
-                each component—from the engine to the smallest detail—is checked for safety, durability, and efficiency. Our
+                each component—from the engine to the smallest detail—is checked for safety, durability, and efficiency.
+                Our
                 team also
-                verifies the bike's service history, documents, and overall condition to maintain complete transparency.</p>
+                verifies the bike's service history, documents, and overall condition to maintain complete transparency.
+              </p>
               <p>Only bikes that
                 meet our quality standards are approved and displayed in our showroom. This careful process ensures that
                 every customer
@@ -655,39 +686,40 @@
                 safe, and
                 confident riding experience every time you hit the road.</p>
             </div>
-      
+
             <div class="modal-footer border-1 justify-content-center">
               <a href="./certificate.html" class="btn btn-warning fw-bold px-4">
                 Certified Quality
               </a>
             </div>
-      
+
           </div>
         </div>
       </div>
-      
+
       <!-- ==== Modal 2 ==== -->
-      
-      <div class="modal fade" id="exampleModal-2" tabindex="-1" aria-labelledby="exampleModalLabel-2" aria-hidden="true">
+
+      <div class="modal fade" id="exampleModal-2" tabindex="-1" aria-labelledby="exampleModalLabel-2"
+        aria-hidden="true">
         <div class="modal-dialog">
           <div class="modal-content modal-bg-2 text-white">
-      
+
             <div class="modal-header">
               <h5 class="modal-title fw-bold" id="exampleModalLabel-2">Pan-India Delivery</h5>
               <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
             </div>
-      
+
             <div class="modal-body">
               <div class=" text-center p-4 shadow rounded text-white">
-      
+
                 <i class="bi bi-truck fs-1 "></i>
-      
+
                 <h4 class="mt-3 text-warning"> Delivery in 3 - 7 Days</h4>
-      
+
                 <p>
                   Safe doorstep delivery across India with secure transport.
                 </p>
-      
+
                 <ul class="list-unstyled">
                   <li>✔ Doorstep Delivery</li>
                   <li>✔ Secure Containers</li>
@@ -697,23 +729,23 @@
                 </ul>
               </div>
             </div>
-      
+
             <div class="modal-footer border-1 justify-content-center">
               <a href="./bike.html" class="btn btn-warning fw-bold px-4">
                 Book Now 🚀
               </a>
             </div>
-      
+
           </div>
         </div>
       </div>
-      
+
       <!-- ==== Modal 3 ==== -->
-      
+
       <div class="modal fade" id="exampleModal-3" tabindex="-1" aria-labelledby="exampleModalLabel-3">
         <div class="modal-dialog">
           <div class="modal-content modal-bg-3 text-white">
-      
+
             <!-- HEADER -->
             <div class="modal-header border-0">
               <h5 class="modal-title fw-bold" id="exampleModalLabel-3">
@@ -721,38 +753,38 @@
               </h5>
               <button type="button" class="btn-close custom-close" data-bs-dismiss="modal"></button>
             </div>
-      
-      
+
+
             <div class="modal-body text-center">
-      
-      
+
+
               <a href="tel:8524075790" class="btn btn-danger mb-3">
                 <i class="bi bi-telephone"></i>
                 Call Now
               </a>
-      
+
               <p>We're always ready to help you anytime, anywhere.</p>
-      
+
               <form>
                 <div class="mb-3 text-start">
                   <label class="form-label">Your Problem</label>
                   <input type="text" class="form-control" placeholder="Describe your issue...">
                 </div>
-      
+
                 <button type="submit" class="btn btn-success w-100">
                   Submit Request
                 </button>
               </form>
-      
+
             </div>
-      
-      
+
+
             <div class="modal-footer border-1 justify-content-center">
               <a href="./contact.html" class="btn btn-warning fw-bold px-4">
                 Contact
               </a>
             </div>
-      
+
           </div>
         </div>
       </div>
@@ -760,7 +792,7 @@
 
   </section>
 
-  
+
 
   <!-- VIDEO REFFER -->
 
@@ -832,87 +864,214 @@
 
   </section>
 
+  <!-- ===== FOOTER ===== -->
 
-  <!-- Footer -->
-
-  <footer class="footer pt-5 pb-3">
+  <footer class="footer-section pt-5 pb-3">
 
     <div class="container">
 
-      <div class="row">
+      <div class="row g-4">
 
-        <div class="col-md-3">
+        <!-- LOGO -->
+        <div class="col-lg-4 col-md-6">
 
-          <h4 class="text-success">MOTOVAULT</h4>
+          <h2 class="footer-logo">
+            Bike <span> Xpress</span>
+          </h2>
 
-          <p class="text-secondary">
-            The world's most exclusive motorcycle showroom.
-            Experience the pinnacle of engineering and design.
+          <p class="footer-text">
+            Bike Xpress is your premium motorcycle destination.
+            Explore superbikes, sports bikes, cruisers,
+            and adventure machines with trusted service.
           </p>
 
         </div>
 
+        <!-- QUICK LINKS -->
+        <div class="col-lg-2 col-md-6">
 
-        <div class="col-md-3">
+          <h5 class="footer-title">
+            Quick Links
+          </h5>
 
-          <h6 class="footer-title">Quick Links</h6>
-
-          <ul class="list-unstyled">
+          <ul class="footer-links list-unstyled">
 
             <li><a href="./index.html">Home</a></li>
             <li><a href="./bike.html">All Bikes</a></li>
+            <li><a href="./brands.html">Brands</a></li>
+            <li><a href="./about.html">About</a></li>
             <li><a href="./contact.html">Contact</a></li>
-            <li><a href="./about.html">About Us</a></li>
 
           </ul>
 
         </div>
 
+        <!-- CATEGORIES -->
+        <div class="col-lg-3 col-md-6">
 
-        <div class="col-md-3">
+          <h5 class="footer-title">
+            Bike Categories
+          </h5>
 
-          <h6 class="footer-title">Categories</h6>
+          <ul class="footer-links list-unstyled">
 
-          <ul class="list-unstyled">
-
-            <li>Luxury Superbikes</li>
-            <li>European Classics</li>
-            <li>Japanese Performance</li>
-            <li>Indian Icons</li>
-            <li>Adventure Tourers</li>
+            <li><a href="./bike.html#bike2-footer">Sports Bikes</a></li>
+            <li><a href="./bike.html#trending_bike">Adventure Bikes</a></li>
+            <li><a href="./brands.html#bike_footer">Cruiser Bikes</a></li>
+            <li><a href="/bike.html#electric_bike">Electric Scooters</a></li>
+            <li><a href="./brands.html">Super Bikes</a></li>
 
           </ul>
 
         </div>
 
+        <!-- CONTACT -->
+        <div class="col-lg-3 col-md-6">
 
-        <div class="col-md-3">
+          <h5 class="footer-title">
+            Contact Us
+          </h5>
 
-          <h6 class="footer-title">Contact Us</h6>
-
-          <p class="text-secondary">
-            <i class="bi bi-geo-alt"></i> Mumbai, India
+          <p class="footer-contact">
+            <i class="bi bi-geo-alt-fill"></i>
+            Anna Nagar, Chennai
           </p>
 
-          <p class="text-secondary">
-            <i class="bi bi-telephone"></i> 1800-MOTO-VAULT
+          <p class="footer-contact">
+            <i class="bi bi-telephone-fill"></i>
+            +91 98765 23410
           </p>
 
-          <p class="text-secondary">
-            <i class="bi bi-envelope"></i> concierge@motovault.com
+          <p class="footer-contact">
+            <i class="bi bi-envelope-fill"></i>
+            support@bikexpress.com
           </p>
 
         </div>
 
       </div>
+      <br>
+      <!-- brands -->
+
+      <div class="row g-4">
+
+       
+        <!-- ===== DOWNLOAD APP SECTION ===== -->
+
+        <div class="col-lg-6 col-md-6">
+
+          <h5 class="text-white mb-4 footer-title">
+            Download Mobile
+          </h5>
+
+          <div class="d-flex gap-3 flex-wrap">
+
+            <!-- APP STORE -->
+            <a class="footer-img-app" href="https://apps.apple.com/us/app/apple-store/id375380948">
+
+              <img src="./img/app_store_footer.png" class="store-btn">
+
+            </a>
+
+            <!-- PLAY STORE -->
+            <a class="footer-img-app" href="https://play.google.com/store/games?hl=en_IN">
+
+              <img src="./img/play_store_footer.png" alt="Google Play" class="store-btn">
+
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- ===== FOOTER BIKE BRANDS ===== -->
+        
+        <div class="col-lg-3 col-md-6">
+        
+          <h5 class="footer-title">
+            Top Brands
+          </h5>
+        
+          <ul class="footer-links list-unstyled">
+        
+            <li>
+              <a href="./brands.html#yamaha">
+                Yamaha
+              </a>
+            </li>
+        
+            <li>
+              <a href="./brands.html#royal-enfield">
+                Royal Enfield
+              </a>
+            </li>
+        
+            <li>
+              <a href="./brands.html#ktm">
+                KTM
+              </a>
+            </li>
+        
+            <li>
+              <a href="./brands.html#kawasaki">
+                Kawasaki
+              </a>
+            </li>
+        
+            <li>
+              <a href="./brands.html#honda">
+                Honda
+              </a>
+            </li>
+        
+            <li>
+              <a href="./brands.html#tvs">
+                TVS
+              </a>
+            </li>
+        
+          </ul>
+        
+        </div>
 
 
-      <hr class="text-secondary">
+        <!-- SOCIAL -->
 
+        <div class="col-lg-3 col-md-6">
+          <h5 class="text-white mb-4 footer-title">
+            Contact Us
+          </h5>
+          <div class="social-icons gap-4">
 
-      <div class="text-center text-secondary">
+            <a href="https://www.facebook.com/harrypoter.gm/">
+              <i class="bi bi-facebook"></i>
+            </a>
 
-        © 2026 MotoVault Premium Showroom. All rights reserved.
+            <a href="https://www.instagram.com/codenext_dev/">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=rgyh4BzFxrk">
+              <i class="bi bi-youtube"></i>
+            </a>
+
+            <a href="https://x.com/?lang=en">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- LINE -->
+      <hr class="footer-line">
+
+      <!-- COPYRIGHT -->
+      <div class="text-center footer-copy">
+
+        <h6>© 2026 Bike Xpress. All Rights Reserved.</h6>
 
       </div>
 
@@ -920,10 +1079,102 @@
 
   </footer>
 
-  <!-- Bootstrap JS -->
 
+ <!-- Reuse All Bike Modal  -->
+
+<div class="modal fade" id="bikeModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+
+      <div class="modal-body p-0">
+        <div class="row g-0">
+
+          <!-- LEFT SIDE: IMAGE -->
+          <div class="col-lg-7 bg-black d-flex flex-column align-items-center justify-content-center p-4">
+            <img id="modalMainImage" src="" class="img-fluid rounded shadow"
+              style="transition: 0.3s; max-height: 400px;">
+
+            <!-- THUMBS -->
+            <div class="d-flex gap-2 mt-4">
+              <img id="thumb1" class="thumb-img active" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb2" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb3" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb4" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: DETAILS -->
+          <div class="col-lg-5 p-5">
+            <!-- <div class="d-flex justify-content-end mb-3">
+            
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close">
+              </button>
+            
+            </div> -->
+
+            <h6 id="modalBrand" class="text-success fw-bold mb-1"></h6>
+            <h2 id="modalModel" class="display-5 fw-bold mb-3"></h2>
+            <h3 id="modalPrice" class="text-white mb-4"></h3>
+
+            <p id="modalDesc" class="text-secondary mb-4"></p>
+
+            <div class="row g-3">
+              <div class="col-6"><small class="text d-block">SPEED</small><span id="modalSpeed"></span></div>
+              <div class="col-6"><small class="text d-block">ENGINE</small><span id="modalCC"></span></div>
+              <div class="col-6"><small class="text d-block">MILEAGE</small><span id="modalMileage"></span></div>
+              <div class="col-6"><small class="text d-block">TORQUE</small><span id="modalTorque"></span></div>
+              <div class="col-6"><small class="text d-block">WEIGHT</small><span id="modalWeight"></span></div>
+              <div class="col-6"><small class="text d-block">ROAD TAX</small><span id="modalRoadTax"></span></div>
+              <div class="col-6 d-none"><span id="modalType"></span></div> <!-- Hidden but kept for script -->
+            </div>
+
+            <button class="btn btn-success btn-lg w-100 mt-5 fw-bold py-3 shadow">BUY NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!-- Bootstrap JS -->
+  
+  
+  <!-- <script src="./script/app.js"></script> -->
+  <script src="./script/product.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="./script/app.js"></script>
+  
+<script>
+  document.querySelectorAll('.thumb-img').forEach(thumb => {
+      thumb.onclick = function () {
+        const mainImg = document.getElementById("modalMainImage");
+
+        // Start Fade Out
+        mainImg.style.opacity = '0';
+        mainImg.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+          mainImg.src = this.src;
+          // Fade In
+          mainImg.style.opacity = '1';
+          mainImg.style.transform = 'scale(1)';
+        }, 200);
+
+        // Update active class
+        document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+      };
+    });
+</script>
+
+ 
 
 </body>
 

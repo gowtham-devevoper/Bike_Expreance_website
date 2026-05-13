@@ -1,31 +1,3 @@
-// ================= LOGIN =================
-const isLoggedIn = localStorage.getItem("isLoggedIn");
-const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
-const menuBefore = document.getElementById("menuBeforeLogin");
-const menuAfter = document.getElementById("menuAfterLogin");
-const username = document.getElementById("username");
-
-if (menuBefore && menuAfter) {
-  if (isLoggedIn === "true" && currentUser) {
-    menuAfter.style.display = "flex";
-    menuBefore.style.display = "none";
-
-    if (username) {
-      username.textContent = "Hi, " + currentUser.name;
-    }
-  } else {
-    menuAfter.style.display = "none";
-    menuBefore.style.display = "flex";
-  }
-}
-
-// ================= LOGOUT =================
-function logout() {
-  localStorage.removeItem("isLoggedIn");
-  localStorage.removeItem("currentUser");
-  window.location.href = "/auth/login.html";
-}
 
 
 // ================= NAVBAR SCROLL =================
@@ -120,6 +92,7 @@ function updateBikes() {
 
 
 // ===== SORT =====
+
 function sortBikes() {
   if (!sortPrice || !bikeList) return;
 
@@ -137,6 +110,7 @@ function sortBikes() {
 
 
 // ===== EVENTS =====
+
 if (searchInput) searchInput.addEventListener("keyup", updateBikes);
 if (priceFilter) priceFilter.addEventListener("change", updateBikes);
 if (sortPrice) sortPrice.addEventListener("change", sortBikes);
@@ -330,3 +304,31 @@ function removeItem(index) {
 document.addEventListener("DOMContentLoaded", function () {
   loadCart();
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

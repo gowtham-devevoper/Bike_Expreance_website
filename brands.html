@@ -74,103 +74,116 @@
 <body>
   <!-- Bootstrap ====== Navbar ====== -->
 
+  <!--====== NAVBAR ====== -->
+  
   <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
-
+  
     <div class="container">
-
+  
       <!-- Logo -->
-
+  
       <a class="navbar-brand fw-bold" href="./index.html">
-       
+  
         <span class="text-white">
           Bike</span> <span class="text-warning">Xpress</span>
       </a>
-
+  
       <!-- Toggle -->
-
+  
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
-
+  
       <!-- hamburger icon div -->
-      <div class="collapse navbar-collapse" id="navbarMenu">
-
+      <div class="collapse navbar-collapse mobile-navbar" id="navbarMenu">
+  
         <!-- MENU (After Login) -->
-
-        <ul class="navbar-nav ms-auto " id="menuAfterLogin" style="display:none;">
+  
+        <ul class="navbar-nav ms-auto align-items-lg-center">
           <li class="nav-item">
-            <a class="nav-link " href="./index.html">Home</a>
+            <a class="nav-link" href="./index.html">Home</a>
           </li>
-
+  
           <li class="nav-item">
             <a class="nav-link" href="./bike.html">All Bikes</a>
           </li>
-
+  
           <li class="nav-item">
             <a class="nav-link active" href="./brands.html">Brands</a>
           </li>
-
-
+  
           <li class="nav-item">
             <a class="nav-link" href="./calculator.html">EMI Calculator</a>
           </li>
-
+  
           <li class="nav-item">
             <a class="nav-link" href="./contact.html">Contact</a>
           </li>
-
+  
           <li class="nav-item">
             <a class="nav-link" href="./about.html">About</a>
           </li>
-
+  
           <li class="nav-item ms-3">
             <a href="./cart.html" class="nav-link position-relative">
               🛒
-              <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <span id="cartCount"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                 0
               </span>
             </a>
           </li>
-
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
-              data-bs-toggle="dropdown">
-              <span class="me-2">👤</span>
-              <span id="username"></span>
+  
+          <!-- ===== NAVBAR PROFILE BUTTON ===== -->
+  
+          <li class="nav-item dropdown ms-lg-3">
+            <a class="nav-link dropdown-toggle profile-btn" href="./profile.html" role="button" data-bs-toggle="dropdown">
+              <img class="profile-img" src="./img/team-3.jpg" alt="profile-img">
+  
+              <span class="ms-2">Gowtham</span>
+  
             </a>
-
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><a class="dropdown-item text-primary" href="./profile.html">Profile</a></li>
+  
+            <!-- Dropdown -->
+            <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+  
+              <li>
+                <a class="dropdown-item" href="./profile.html">
+                  <i class="bi bi-person-circle me-2"></i>
+                  My Profile
+                </a>
+              </li>
+              <li><a class="dropdown-item" href="./cart.html">Carts</a></li>
+              <li><a class="dropdown-item" href="./cart.html">Help & Settings</a></li>
+              <li><a class="dropdown-item" href="./customer.html">Customer Service</a></li>
               <li>
                 <hr class="dropdown-divider">
               </li>
-              <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+              <li><a class="dropdown-item" href="./cart.html">Orders</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <a class="dropdown-item text-danger" href="./index.html">
+  
+                  <i class="bi bi-box-arrow-right me-2"></i>
+                  Logout
+  
+                </a>
+              </li>
+  
             </ul>
           </li>
-
-          <!-- <li class="nav-item">
-            <button class="btn btn-sm btn-outline-light ms-2" onclick="toggleTheme()">🌙</button>
-          </li> -->
-
+  
+  
         </ul>
-
-        <!-- MENU (Before Login) -->
-
-        <ul class="navbar-nav ms-auto" id="menuBeforeLogin">
-          <li class="nav-item">
-            <a class="nav-link" href="./auth/login.html">Login</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="./auth/register.html">Register</a>
-          </li>
-        </ul>
-
+  
       </div>
-
+  
     </div>
-
+  
   </nav>
+
     <!-- ==== Brands name ==== -->
 
       <section class="container pt-5">
@@ -446,7 +459,7 @@
 
     <!-- BIKES -->
 
-    <div class="bike-grid">
+    <div class="bike-grid" id="bike_footer">
 
       <!-- SPORTS -->
 
@@ -480,9 +493,10 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('pulsarN160')">
+                View
+              </button>
             </div>
 
           </div>
@@ -519,16 +533,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('tvsSport')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-2 -->
+      <!-- C-3 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="guerrilla 450"
         data-price="300000" data-category="cruisers">
@@ -558,16 +573,18 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('guerrilla450')">
+                View 
+              </button>
+
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-2 -->
+      <!-- C-4 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="bullet 350" data-price="300000"
         data-category="cruisers">
@@ -597,18 +614,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('bullet350')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-
-
-      <!-- C-3 -->
+      <!-- C-5 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja h2r" data-price="9074930"
         data-category="sports">
@@ -638,16 +654,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('ninjaH2R')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-2 -->
+      <!-- C-6 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="jawa" data-model="42 bobber" data-price="300000"
         data-category="cruisers">
@@ -677,9 +694,10 @@
                 🛒 Add
               </button>
 
-              <a href="./img/42-bobber-jawa.avif" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('bobber42')">
+                View
+              </button>
             </div>
 
           </div>
@@ -687,7 +705,7 @@
       </div>
 
 
-      <!-- C-3 -->
+      <!-- C-7 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="yamaha" data-model="r15" data-price="200000"
         data-category="sports">
@@ -717,16 +735,18 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('r15')">
+                View 
+              </button>
+
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-2 -->
+      <!-- C-8 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="royal enfield" data-model="super-meteor-650"
         data-price="500000" data-category="cruisers">
@@ -756,9 +776,11 @@
                 🛒 Add
               </button>
 
-              <a href="./img/royalenfield-super-meteor-650.avif" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('superMeteor650')">
+                View
+              </button>
+
             </div>
 
           </div>
@@ -766,7 +788,7 @@
       </div>
 
 
-      <!-- C-4 -->
+      <!-- C-9 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="bajaj" data-model="platina 100" data-price="70000"
         data-category="milege">
@@ -796,16 +818,18 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('platina100')">
+                View 
+              </button>
+
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 4 -->
+      <!-- CARD 10 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="duke 250" data-price="250000"
         data-category="sports">
@@ -835,16 +859,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('duke250')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 5 -->
+      <!-- CARD 1 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="yamaha" data-model="mt15" data-price="200000"
         data-category="sports">
@@ -874,16 +899,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('mt15')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 6 -->
+      <!-- CARD 2 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="bajaj" data-model="dominar400" data-price="400000"
         data-category="sports">
@@ -913,16 +939,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('dominar400')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-4 -->
+      <!-- C-3 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="hero" data-model="splendor plus" data-price="70000"
         data-category="milege">
@@ -952,16 +979,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('splendorPlus')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 7 -->
+      <!-- CARD 4 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="royal enfield" data-model="classic350" data-price="250000"
         data-category="cruisers">
@@ -991,16 +1019,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('classic350')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 1 -->
+      <!-- CARD 5 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="royal enfield" data-model="flying flea c6"
         data-price="300000" data-category="cruisers">
@@ -1030,16 +1059,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('flyingFleaC6')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- C-4 -->
+      <!-- C-6 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="bajaj" data-model="ct 100" data-price="70000"
         data-category="milege">
@@ -1069,16 +1099,17 @@
                 🛒 Add
               </button>
 
-              <a href="./img/ct-110-bajaj.avif" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('ct100')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 2 -->
+      <!-- CARD 7 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ola" data-model="s1x" data-price="80000"
         data-category="scooters">
@@ -1108,15 +1139,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('s1x')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
-      <!-- CARD 3 -->
+      <!-- CARD 8 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ola" data-model="roadster" data-price="100000"
         data-category="scooters">
@@ -1146,16 +1178,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('roadster')">
+                View
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 4 -->
+      <!-- CARD 9 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="bajaj" data-model="chetak" data-price="150000"
         data-category="scooters">
@@ -1185,15 +1217,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('chetak')">
+                View
+              </button>
+
             </div>
 
           </div>
         </div>
       </div>
-      <!-- C-4 -->
+      <!-- C-10 -->
 
       <div class="col-lg-3 col-md-6 bike-card " data-brand="hero" data-model="hf deluxe" data-price="70000"
         data-category="milege">
@@ -1223,16 +1257,17 @@
                 🛒 Add
               </button>
 
-              <a href="./img/ct-110-bajaj.avif" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('hfDeluxe')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 5 -->
+      <!-- CARD 1 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="tvs" data-model="iqube" data-price="150000"
         data-category="scooters">
@@ -1262,16 +1297,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('iqube')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 6 -->
+      <!-- CARD 2 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ulrtaviolette" data-model="f77" data-price="200000"
         data-category="sports">
@@ -1301,16 +1337,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('f77')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 7 -->
+      <!-- CARD 3 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ather" data-model="rizta" data-price="150000"
         data-category="scooters">
@@ -1340,15 +1377,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('rizta')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
-      <!-- CARD 8 -->
+      <!-- CARD 4 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="hop" data-model="oxo" data-price="150000"
         data-category="sports">
@@ -1378,16 +1416,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('oxo')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 1 -->
+      <!-- CARD 5 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="bmw" data-model="m1000r" data-price="3900000"
         data-category="sports">
@@ -1417,16 +1456,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('m1000r')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 2 -->
+      <!-- CARD 6 -->
       <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja zx 10r" data-price="2500000"
         data-category="sports">
 
@@ -1455,16 +1495,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('zx10r')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 3 -->
+      <!-- CARD 7 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="suzuki" data-model="hayabusa" data-price="2000000"
         data-category="sports">
@@ -1494,16 +1535,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('hayabusa')">
+                View
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 4 -->
+      <!-- CARD 8 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="triumph" data-model="tiger900" data-price="1600000"
         data-category="sports">
@@ -1533,16 +1575,17 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('tiger900')">
+                View 
+              </button>
             </div>
 
           </div>
         </div>
       </div>
 
-      <!-- CARD 5 -->
+      <!-- CARD 9 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="bmw" data-model="f900" data-price="2000000"
         data-category="sports">
@@ -1572,15 +1615,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('f900')">
+              View
+            </button>
             </div>
 
           </div>
         </div>
       </div>
-      <!-- CARD 6 -->
+      <!-- CARD 10 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="890adventurer" data-price="2000000"
         data-category="sports">
@@ -1610,15 +1654,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('adventure890r')">
+              View
+            </button>
             </div>
 
           </div>
         </div>
       </div>
-      <!-- CARD 7 -->
+      <!-- CARD 11 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="ktm" data-model="supwe duke r 1390" data-price="300000"
         data-category="sports">
@@ -1648,15 +1693,16 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+            <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+              onclick="openBikeModal('superDuke1390')">
+              View 
+            </button>
             </div>
 
           </div>
         </div>
       </div>
-      <!-- CARD 8 -->
+      <!-- CARD 12 -->
 
       <div class="col-lg-3 col-md-6 bike-card" data-brand="kawasaki" data-model="ninja h2r" data-price="400000"
         data-category="sports">
@@ -1686,9 +1732,10 @@
                 🛒 Add
               </button>
 
-              <a href="./details/bike-4.html" class="w-50">
-                <button class="btn btn-light w-100">View</button>
-              </a>
+              <button type="button" class="btn btn-light w-50" data-bs-toggle="modal" data-bs-target="#bikeModal"
+                onclick="openBikeModal('ninjaH2R')">
+                View 
+              </button>
             </div>
 
           </div>
@@ -1738,6 +1785,280 @@
   </div>
 </section>
 
+<!-- ===== FOOTER ===== -->
+
+<footer class="footer-section pt-5 pb-3">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <!-- LOGO -->
+      <div class="col-lg-4 col-md-6">
+
+        <h2 class="footer-logo">
+          Bike <span> Xpress</span>
+        </h2>
+
+        <p class="footer-text">
+          Bike Xpress is your premium motorcycle destination.
+          Explore superbikes, sports bikes, cruisers,
+          and adventure machines with trusted service.
+        </p>
+
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-lg-2 col-md-6">
+
+        <h5 class="footer-title">
+          Quick Links
+        </h5>
+
+        <ul class="footer-links list-unstyled">
+
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./bike.html">All Bikes</a></li>
+          <li><a href="./brands.html">Brands</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+
+        </ul>
+
+      </div>
+
+      <!-- CATEGORIES -->
+      <div class="col-lg-3 col-md-6">
+
+        <h5 class="footer-title">
+          Bike Categories
+        </h5>
+
+        <ul class="footer-links list-unstyled">
+
+          <li><a href="./bike.html#bike2-footer">Sports Bikes</a></li>
+          <li><a href="./bike.html#trending_bike">Adventure Bikes</a></li>
+          <li><a href="./brands.html#bike_footer">Cruiser Bikes</a></li>
+          <li><a href="/bike.html#electric_bike">Electric Scooters</a></li>
+          <li><a href="./brands.html">Super Bikes</a></li>
+
+        </ul>
+
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-lg-3 col-md-6">
+
+        <h5 class="footer-title">
+          Contact Us
+        </h5>
+
+        <p class="footer-contact">
+          <i class="bi bi-geo-alt-fill"></i>
+          Anna Nagar, Chennai
+        </p>
+
+        <p class="footer-contact">
+          <i class="bi bi-telephone-fill"></i>
+          +91 98765 23410
+        </p>
+
+        <p class="footer-contact">
+          <i class="bi bi-envelope-fill"></i>
+          support@bikexpress.com
+        </p>
+
+      </div>
+
+    </div>
+    <br>
+    <!-- brands -->
+
+    <div class="row g-4">
+
+
+      <!-- ===== DOWNLOAD APP SECTION ===== -->
+
+      <div class="col-lg-6 col-md-6">
+
+        <h5 class="text-white mb-4 footer-title">
+          Download Mobile
+        </h5>
+
+        <div class="d-flex gap-3 flex-wrap">
+
+          <!-- APP STORE -->
+          <a class="footer-img-app" href="https://apps.apple.com/us/app/apple-store/id375380948">
+
+            <img src="./img/app_store_footer.png" class="store-btn">
+
+          </a>
+
+          <!-- PLAY STORE -->
+          <a class="footer-img-app" href="https://play.google.com/store/games?hl=en_IN">
+
+            <img src="./img/play_store_footer.png" alt="Google Play" class="store-btn">
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- ===== FOOTER BIKE BRANDS ===== -->
+
+      <div class="col-lg-3 col-md-6">
+
+        <h5 class="footer-title">
+          Top Brands
+        </h5>
+
+        <ul class="footer-links list-unstyled">
+
+          <li>
+            <a href="./brands.html#yamaha">
+              Yamaha
+            </a>
+          </li>
+
+          <li>
+            <a href="./brands.html#royal-enfield">
+              Royal Enfield
+            </a>
+          </li>
+
+          <li>
+            <a href="./brands.html#ktm">
+              KTM
+            </a>
+          </li>
+
+          <li>
+            <a href="./brands.html#kawasaki">
+              Kawasaki
+            </a>
+          </li>
+
+          <li>
+            <a href="./brands.html#honda">
+              Honda
+            </a>
+          </li>
+
+          <li>
+            <a href="./brands.html#tvs">
+              TVS
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <!-- SOCIAL -->
+
+      <div class="col-lg-3 col-md-6">
+        <h5 class="text-white mb-4 footer-title">
+          Contact Us
+        </h5>
+        <div class="social-icons gap-4">
+
+          <a href="https://www.facebook.com/harrypoter.gm/">
+            <i class="bi bi-facebook"></i>
+          </a>
+
+          <a href="https://www.instagram.com/codenext_dev/">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="https://www.youtube.com/watch?v=rgyh4BzFxrk">
+            <i class="bi bi-youtube"></i>
+          </a>
+
+          <a href="https://x.com/?lang=en">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LINE -->
+    <hr class="footer-line">
+
+    <!-- COPYRIGHT -->
+    <div class="text-center footer-copy">
+
+      <h6>© 2026 Bike Xpress. All Rights Reserved.</h6>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- Reuse All Bike Modal  -->
+
+<div class="modal fade" id="bikeModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content bg-dark text-white border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+
+      <div class="modal-body p-0">
+        <div class="row g-0">
+
+          <!-- LEFT SIDE: IMAGE -->
+          <div class="col-lg-7 bg-black d-flex flex-column align-items-center justify-content-center p-4">
+            <img id="modalMainImage" src="" class="img-fluid rounded shadow"
+              style="transition: 0.3s; max-height: 400px;">
+
+            <!-- THUMBS -->
+            <div class="d-flex gap-2 mt-4">
+              <img id="thumb1" class="thumb-img active" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb2" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb3" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+              <img id="thumb4" class="thumb-img" width="80"
+                style="cursor:pointer; border-radius: 8px; border: 2px solid transparent;">
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE: DETAILS -->
+          <div class="col-lg-5 p-5">
+            <!-- <div class="d-flex justify-content-end mb-3">
+            
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close">
+              </button>
+            
+            </div> -->
+
+            <h6 id="modalBrand" class="text-success fw-bold mb-1"></h6>
+            <h2 id="modalModel" class="display-5 fw-bold mb-3"></h2>
+            <h3 id="modalPrice" class="text-white mb-4"></h3>
+
+            <p id="modalDesc" class="text-secondary mb-4"></p>
+
+            <div class="row g-3">
+              <div class="col-6"><small class="text d-block">SPEED</small><span id="modalSpeed"></span></div>
+              <div class="col-6"><small class="text d-block">ENGINE</small><span id="modalCC"></span></div>
+              <div class="col-6"><small class="text d-block">MILEAGE</small><span id="modalMileage"></span></div>
+              <div class="col-6"><small class="text d-block">TORQUE</small><span id="modalTorque"></span></div>
+              <div class="col-6"><small class="text d-block">WEIGHT</small><span id="modalWeight"></span></div>
+              <div class="col-6"><small class="text d-block">ROAD TAX</small><span id="modalRoadTax"></span></div>
+              <div class="col-6 d-none"><span id="modalType"></span></div> <!-- Hidden but kept for script -->
+            </div>
+
+            <button class="btn btn-success btn-lg w-100 mt-5 fw-bold py-3 shadow">BUY NOW</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 
 
@@ -1801,6 +2122,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="./script/app.js"></script>
+  <script src="./script/product.js"></script>
 
 </body>
 
